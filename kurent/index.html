@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=26">
+  <link rel="stylesheet" href="styles.css?v=27">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -27,7 +27,7 @@
         <a href="#movement">Streetlifting</a>
         <a href="#sportlife">Sport Life</a>
         <a href="media.html">Media</a>
-        <a href="#mission">Corrente</a>
+        <a href="#eventos">Eventos</a>
         <a href="#athletes">Atletas</a>
         <a href="#join" class="nav__join">Lista de espera</a>
       </nav>
@@ -100,9 +100,9 @@
         <div class="sl-layout">
           <div class="tile-grid sl-products products" data-pillar="sportlife"></div>
           <div class="sl-mosaic">
-            <a class="sl-photo sl-photo--tall" href="media.html#rising"><img src="assets/lifestyle-boulders-full.jpg" alt="Alguém de pé entre rochas grandes numa floresta" loading="lazy"></a>
-            <a class="sl-photo" href="media.html#forest"><img src="assets/lifestyle-sport-life-back.jpg" alt="De costas, com a t-shirt Kurent Sport Life, entre rochas com musgo" loading="lazy"></a>
-            <a class="sl-photo" href="media.html#portrait"><img src="assets/lifestyle-portrait-color.jpg" alt="Retrato numa floresta com musgo" loading="lazy"></a>
+            <a class="sl-photo sl-photo--tall" href="media.html#portrait"><img src="assets/lifestyle-portrait-color.jpg" alt="Retrato numa floresta com musgo" loading="lazy"></a>
+            <div class="sl-photo sl-photo--soon sl-photo--sky" aria-hidden="true"><span>Novas imagens em breve</span></div>
+            <div class="sl-photo sl-photo--soon sl-photo--sun" aria-hidden="true"><span>Novas imagens em breve</span></div>
           </div>
         </div>
       </div>
@@ -171,37 +171,14 @@
       </div>
     </section>
 
-    <!-- ============ A CORRENTE: missão e valores ============ -->
-    <section class="block" id="mission" aria-labelledby="mission-title">
+    <!-- ============ EVENTOS (conteúdo a definir) ============ -->
+    <section class="block" id="eventos" aria-labelledby="eventos-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label elo">A nossa corrente</p>
-          <h2 class="block__title" id="mission-title">Primeiro o trabalho. Depois o luxo, partilhado com os nossos.</h2>
-          <p class="block__intro">Kurent vem de corrente: a do mar e a do cinto de lastro. Queremos provar que é possível criar do zero e viver daquilo que se ama, com roupa e uma comunidade que põem as pessoas em movimento.</p>
+          <p class="block__label elo">Eventos</p>
+          <h2 class="block__title" id="eventos-title">Eventos</h2>
+          <p class="block__intro">Em breve.</p>
         </header>
-
-        <div class="values">
-          <div class="values__chain" role="img" aria-label="Os cinco valores encadeados como elos: Evolução diária, Ambição com respeito, Confiança, Criatividade, Irmandade">
-            <img class="on-light" src="assets/chain-valores-dark.png" alt="" width="1097" height="61">
-          </div>
-          <dl class="values__list">
-            <div><dt>Evolução diária</dt><dd>Ser melhor do que ontem.</dd></div>
-            <div><dt>Ambição com respeito</dt><dd>Avançar atrás dos objetivos sem pisar ninguém.</dd></div>
-            <div><dt>Confiança</dt><dd>Acreditar em si.</dd></div>
-            <div><dt>Criatividade</dt><dd>Fazer à sua maneira.</dd></div>
-            <div><dt>Irmandade</dt><dd>Crescer juntos, ser leal e levar os nossos connosco.</dd></div>
-          </dl>
-        </div>
-
-        <div class="split split--homes">
-          <figure class="tile tile--static split__media">
-            <img src="assets/lifestyle-portrait-color.jpg" alt="Retrato de uma pessoa com t-shirt preta e lenço vermelho numa floresta com musgo" loading="lazy">
-          </figure>
-          <div class="homes">
-            <p class="homes__kr">Mon sujo, dinhero limpo.</p>
-            <p>A Kurent não é contra o luxo. É contra o luxo sem trabalho por trás.</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -215,7 +192,7 @@
         <div class="chain" data-chain>
           <canvas class="chain__canvas" aria-hidden="true"></canvas>
           <ol class="vertentes">
-          <li class="vertente vertente--active vertente--street" tabindex="0" aria-current="true" data-fill="#1F3A2E">
+          <li class="vertente vertente--active vertente--street" tabindex="0" aria-current="true" data-fill="#3A3E3C">
             <img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="vertente__mark vertente__mark--mono">
             <h3>Streetlifting</h3>
             <p>Construída para os atletas. Força, resistência e superação. A parte escura, antes de encontrar a luz.</p>
@@ -227,7 +204,7 @@
             <p>A linha do dia a dia, para todas as pessoas. Corrida, natação, hiking e caminhadas. A parte que traz luz.</p>
             <span class="vertente__state">Agora</span>
           </li>
-          <li class="vertente vertente--team" tabindex="0" data-fill="#3A3E3C">
+          <li class="vertente vertente--team" tabindex="0" data-fill="#1F3A2E">
             <img src="assets/krt-team-wordmark-black.png" alt="" width="1086" height="145" class="vertente__mark vertente__mark--team">
             <h3>KRT team</h3>
             <p>Os atletas. A Kurent apoia quem treina a sério, desde a primeira sessão.</p>
@@ -340,7 +317,7 @@
       <a href="#movement" data-menu-link>Streetlifting</a>
       <a href="#sportlife" data-menu-link>Sport Life</a>
       <a href="media.html">Media</a>
-      <a href="#mission" data-menu-link>Corrente</a>
+      <a href="#eventos" data-menu-link>Eventos</a>
       <a href="#athletes" data-menu-link>Atletas</a>
       <a href="#join" data-menu-link>Lista de espera</a>
     </nav>
@@ -427,8 +404,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=16"></script>
-  <script src="app.js?v=14"></script>
+  <script src="data.js?v=17"></script>
+  <script src="app.js?v=16"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>

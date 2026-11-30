@@ -124,7 +124,7 @@ window.KURENT_MEDIA = [
     tag: 'Treino', title: 'Elevações com carga', caption: 'Discos no cinto, queixo acima da barra. Mãos sujas, técnica limpa.' },
   { id: 'chalk', type: 'image', src: 'assets/training-chalk-hands.jpg', ratio: 787 / 1400, focus: '50% 60%',
     tag: 'Treino', title: 'Magnésio antes do trabalho', caption: 'Mãos prontas, disco à espera.' },
-  { id: 'forest', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-sport-life-back.jpg', ratio: 1200 / 1477, focus: '50% 60%',
+  { id: 'forest', type: 'image', src: 'assets/lifestyle-sport-life-back.jpg', ratio: 1200 / 1477, focus: '50% 60%',
     tag: 'Estilo de vida', title: 'Spritu forti na floresta', caption: 'A t-shirt Kurent Sport Life, entre as rochas.' },
   { id: 'tee-concept', brand: 'sport-life', type: 'video', src: 'assets/sport-life-tee-concept.mp4', poster: 'assets/sport-life-tee-concept-poster.jpg', ratio: 9 / 16, focus: '50% 50%',
     tag: 'Produto', title: 'Conceito: a t-shirt Sport Life', caption: 'Frente e costas da primeira t-shirt Kurent.', link: { href: 'index.html#sportlife', label: 'Ver a t-shirt' } },
@@ -134,7 +134,7 @@ window.KURENT_MEDIA = [
     tag: 'Treino', title: 'Mãos sujas, técnica limpa', caption: 'Discos, corrente e cinto. As ferramentas do trabalho.' },
   { id: 'dip-belt', brand: 'krt-team', type: 'image', src: 'assets/training-dip-belt.jpg', ratio: 787 / 1400, focus: '50% 45%',
     tag: 'Treino', title: 'Corrente posta, cabeça baixa', caption: 'A preparar o cinto de lastro entre séries.' },
-  { id: 'rising', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-boulders-full.jpg', ratio: 777 / 1307, focus: '50% 55%',
+  { id: 'rising', type: 'image', src: 'assets/lifestyle-boulders-full.jpg', ratio: 777 / 1307, focus: '50% 55%',
     tag: 'Mentalidade', title: 'Keep rising through pain', caption: 'Fica de pé diante do que é maior do que tu, e continua.' },
   { id: 'portrait', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-portrait-color.jpg', ratio: 1200 / 1600, focus: '50% 35%',
     tag: 'Comunidade', title: 'O movimento é para todos', caption: 'Começa aqui.' }

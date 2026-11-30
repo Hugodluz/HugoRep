@@ -523,7 +523,7 @@
         </div>
         <span class="tile__text">
           <span class="tile__title">${a.name}</span>
-          <span class="tile__sub">${a.discipline} · ${a.base}</span>
+          <span class="tile__sub">${a.discipline}${a.base ? " · " + a.base : ""}</span>
         </span>
       </article>`).join('');
   }
@@ -542,7 +542,7 @@
 
     // active section highlight + dark-section header theme
     const links = $$('a', nav);
-    const sections = ['movement', 'media', 'mission', 'athletes', 'join'].map((id) => document.getElementById(id));
+    const sections = ['movement', 'sportlife', 'media', 'eventos', 'athletes', 'join'].map((id) => document.getElementById(id));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {
