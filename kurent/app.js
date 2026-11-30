@@ -516,7 +516,7 @@
         </div>
         <span class="tile__text">
           <span class="tile__title">${a.name}</span>
-          <span class="tile__sub">${a.discipline} · ${a.base}</span>
+          <span class="tile__sub">${a.discipline}${a.base ? ' · ' + a.base : ''}</span>
         </span>
       </article>`).join('');
   }

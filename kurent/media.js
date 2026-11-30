@@ -21,7 +21,7 @@
       ? `<video src="${esc(it.src)}" poster="${esc(it.poster)}" muted loop playsinline preload="${i < 2 ? 'auto' : 'metadata'}" aria-label="${esc(it.title)}"></video>`
       : `<img src="${esc(it.src)}" alt="${esc(it.title)}" ${i < 2 ? '' : 'loading="lazy"'}>`;
     return `
-    <section class="slide" id="${esc(it.id)}" data-index="${i}" data-type="${it.type}" style="--ratio:${it.ratio || 0.5625};--focus:${it.focus || '50% 50%'}" aria-label="${i + 1} of ${ITEMS.length}: ${esc(it.title)}">
+    <section class="slide${it.type === 'video' ? ' slide--clean' : ''}" id="${esc(it.id)}" data-index="${i}" data-type="${it.type}" style="--ratio:${it.ratio || 0.5625};--focus:${it.focus || '50% 50%'}" aria-label="${i + 1} of ${ITEMS.length}: ${esc(it.title)}">
       <div class="slide__bg" style="background-image:url('${esc(bg)}')" aria-hidden="true"></div>
       <div class="slide__frame">
         <div class="slide__media">${media}</div>

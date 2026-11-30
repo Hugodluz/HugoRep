@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" translate="no">
 <head>
   <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kurent — Spritu forti, menti forti</title>
-  <meta name="description" content="Kurent: movement and lifestyle brand from Cape Verde x Portugal. Join the waitlist for the first drop.">
+  <meta name="description" content="Kurent: movement clothing. Join the waitlist for the first drop.">
   <meta name="theme-color" content="#0b0b0b">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=16">
+  <link rel="stylesheet" href="styles.css?v=17">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -94,17 +95,15 @@
       </div>
       <div class="carousel" data-carousel>
         <div class="carousel__track" data-track tabindex="0" aria-label="Kurent stories">
-          <a class="tile tile--story" href="media.html#training">
+          <a class="tile tile--story tile--clean" href="media.html#training">
             <video class="media-video" src="assets/training-weighted-pullup.mp4" poster="assets/training-weighted-pullup-poster.jpg" muted loop playsinline preload="metadata" aria-label="Weighted pull-ups at the gym"></video>
-            <span class="tile__text"><span class="tile__title">Training: weighted pull-ups</span></span>
           </a>
           <a class="tile tile--story" href="media.html#chalk">
             <img src="assets/training-chalk-hands.jpg" alt="Chalked hands resting on a weight plate" loading="lazy">
             <span class="tile__text"><span class="tile__title">Chalk before the work</span></span>
           </a>
-          <a class="tile tile--story" href="media.html#tee-concept">
+          <a class="tile tile--story tile--clean" href="media.html#tee-concept">
             <video class="media-video" src="assets/sport-life-tee-concept.mp4" poster="assets/sport-life-tee-concept-poster.jpg" muted loop playsinline preload="metadata" aria-label="Kurent Sport Life tee, front and back"></video>
-            <span class="tile__text"><span class="tile__title">Concept: the Sport Life tee</span></span>
           </a>
           <a class="tile tile--story" href="media.html#plate">
             <img src="assets/training-plate-monogram.jpg" alt="Athlete in a KRT tank holding a weight plate on a dip belt" loading="lazy">
@@ -158,7 +157,7 @@
             <li class="reveal"><span class="points__num">01</span><h3>Move every day</h3><p>Health, energy and experience come from motion. We make the clothes, you choose the movement.</p></li>
             <li class="reveal"><span class="points__num">02</span><h3>Back the dreamers</h3><p>Our athletes chase a professional future. Kurent stands behind them, from the first session onwards.</p></li>
             <li class="reveal"><span class="points__num">03</span><h3>Free the mind</h3><p>Through self-expression, we turn pain into strength and fear into fuel.</p></li>
-            <li class="reveal"><span class="points__num">04</span><h3>Rooted in two homes</h3><p>Born between Cape Verde and Portugal. Two cultures, one way of moving forward.</p></li>
+            <li class="reveal"><span class="points__num">04</span><h3>Tested in the work</h3><p>Every piece is worn in training before it reaches you. If it does not hold up there, it does not ship.</p></li>
           </ol>
         </div>
       </div>
@@ -316,9 +315,7 @@
             <div class="field"><label for="co-city">City</label><input id="co-city" name="city" required autocomplete="address-level2"><span class="field__error"></span></div>
             <div class="field"><label for="co-zip">Postal code</label><input id="co-zip" name="zip" required autocomplete="postal-code"><span class="field__error"></span></div>
             <div class="field"><label for="co-country">Country</label>
-              <select id="co-country" name="country" autocomplete="country-name">
-                <option>Portugal</option><option>Cabo Verde</option><option>Spain</option><option>France</option><option>Netherlands</option><option>United Kingdom</option><option>Other</option>
-              </select>
+<input id="co-country" name="country" required autocomplete="country-name"><span class="field__error"></span>
             </div>
           </div>
           <button type="submit" class="btn btn--light btn--block">Continue to payment</button>
@@ -351,7 +348,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=13"></script>
-  <script src="app.js?v=12"></script>
+  <script src="data.js?v=14"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

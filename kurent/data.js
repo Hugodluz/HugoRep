@@ -105,10 +105,10 @@ window.KURENT_PRODUCTS = [
 /* Athletes — placeholders until real names/photos are ready.
    photo: 'assets/athlete-1.jpg' replaces the monogram card. */
 window.KURENT_ATHLETES = [
-  { name: 'Athlete Name', discipline: 'Street lifting', base: 'Lisbon', photo: '' },
-  { name: 'Athlete Name', discipline: 'Calisthenics', base: 'Praia', photo: '' },
-  { name: 'Athlete Name', discipline: 'Street lifting', base: 'Porto', photo: '' },
-  { name: 'Athlete Name', discipline: 'Calisthenics', base: 'Mindelo', photo: '' }
+  { name: 'Athlete Name', discipline: 'Street lifting', photo: '' },
+  { name: 'Athlete Name', discipline: 'Calisthenics', photo: '' },
+  { name: 'Athlete Name', discipline: 'Street lifting', photo: '' },
+  { name: 'Athlete Name', discipline: 'Calisthenics', photo: '' }
 ];
 
 /* Kurent Media feed (media.html) — vertical, one item per screen.
@@ -134,7 +134,7 @@ window.KURENT_MEDIA = [
   { id: 'rising', type: 'image', src: 'assets/lifestyle-boulders-full.jpg', ratio: 777 / 1307, focus: '50% 55%',
     tag: 'Mindset', title: 'Keep rising through pain', caption: 'Stand in front of what is bigger than you, and keep going.' },
   { id: 'portrait', type: 'image', src: 'assets/lifestyle-portrait-color.jpg', ratio: 1200 / 1600, focus: '50% 35%',
-    tag: 'Community', title: 'Vida e movimento', caption: 'Movement is for everyone. This is where it starts.' }
+    tag: 'Community', title: 'Movement is for everyone', caption: 'Movement is for everyone. This is where it starts.' }
 ];
 
 /* Brand marks (files in assets/, black for light backgrounds, white for dark) */
