@@ -40,7 +40,8 @@ window.KURENT_CONFIG = {
   images: { [colorName]: ['front.jpg', 'back.jpg'] } -> product images; the first is shown on the card,
     the second appears on hover and both are shown in the product view (imageLabels names them)
   splitColors: true -> one card per colour in the grid
-  brand: 'sport-life' | 'krt-team' -> shows that wordmark on the card and in the product view
+  brand: 'sport-life' (three ovals KRT logo) | 'krt-team' -> shows that mark on the card and in the product view
+  pillar: 'movement' = Streetlifting section, 'sportlife' = Sport Life section
   videos: { [colorName]: { src, poster } } -> muted looping product video (takes priority over images)
   limited: true  -> shows the "Limited" badge and edition info
   edition: number of pieces (for limited items)
@@ -48,14 +49,14 @@ window.KURENT_CONFIG = {
 */
 window.KURENT_PRODUCTS = [
   {
-    id: 'mv-sport-life-tee',
-    pillar: 'movement',
+    id: 'sl-sport-life-tee',
+    pillar: 'sportlife',
     category: 'apparel',
     brand: 'sport-life',
     name: 'T-shirt Kurent Sport Life',
     price: 35,
     images: { Preto: ['assets/mockup-sport-life-tee-back.jpg'] },
-    description: 'T-shirt de algodão pesado com o print Kurent Sport Life nas costas: estrelas, logótipo KRT, monograma e EST. 2026.',
+    description: 'A primeira peça da Sport Life. T-shirt de algodão pesado com o print Kurent Sport Life nas costas: estrelas, logótipo KRT, monograma e EST. 2026.',
     details: ['Malha de algodão pesado', 'Corte largo, ligeiramente quadrado', 'Print nas costas: Kurent Sport Life', 'Drop 01: sem limite de peças'],
     colors: [{ name: 'Preto', swatch: '#0D0D0D' }],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL']
@@ -92,7 +93,7 @@ window.KURENT_PRODUCTS = [
     id: 'mv-mon-sujo-jacket',
     pillar: 'movement',
     category: 'apparel',
-    brand: 'sport-life',
+    brand: 'krt-team',
     name: 'Casaco Mon Sujo Dinhero Limpo',
     price: 120,
     images: { Grafite: ['assets/mockup-jacket-front.jpg', 'assets/mockup-jacket-back.jpg'] },
@@ -126,22 +127,22 @@ window.KURENT_MEDIA = [
   { id: 'forest', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-sport-life-back.jpg', ratio: 1200 / 1477, focus: '50% 60%',
     tag: 'Estilo de vida', title: 'Spritu forti na floresta', caption: 'A t-shirt Kurent Sport Life, entre as rochas.' },
   { id: 'tee-concept', brand: 'sport-life', type: 'video', src: 'assets/sport-life-tee-concept.mp4', poster: 'assets/sport-life-tee-concept-poster.jpg', ratio: 9 / 16, focus: '50% 50%',
-    tag: 'Produto', title: 'Conceito: a t-shirt Sport Life', caption: 'Frente e costas da primeira t-shirt Kurent.', link: { href: 'index.html#movement', label: 'Ver a t-shirt' } },
+    tag: 'Produto', title: 'Conceito: a t-shirt Sport Life', caption: 'Frente e costas da primeira t-shirt Kurent.', link: { href: 'index.html#sportlife', label: 'Ver a t-shirt' } },
   { id: 'plate', brand: 'krt-team', type: 'image', src: 'assets/training-plate-monogram.jpg', ratio: 787 / 1400, focus: '55% 45%',
     tag: 'Treino', title: 'Com carga', caption: '15 kg no cinto, KRT no peito.' },
   { id: 'dirty-hands', type: 'image', src: 'assets/gym-plates-chain.jpg', ratio: 900 / 1200, focus: '50% 40%',
     tag: 'Treino', title: 'Mãos sujas, técnica limpa', caption: 'Discos, corrente e cinto. As ferramentas do trabalho.' },
   { id: 'dip-belt', brand: 'krt-team', type: 'image', src: 'assets/training-dip-belt.jpg', ratio: 787 / 1400, focus: '50% 45%',
     tag: 'Treino', title: 'Corrente posta, cabeça baixa', caption: 'A preparar o cinto de lastro entre séries.' },
-  { id: 'rising', type: 'image', src: 'assets/lifestyle-boulders-full.jpg', ratio: 777 / 1307, focus: '50% 55%',
+  { id: 'rising', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-boulders-full.jpg', ratio: 777 / 1307, focus: '50% 55%',
     tag: 'Mentalidade', title: 'Keep rising through pain', caption: 'Fica de pé diante do que é maior do que tu, e continua.' },
-  { id: 'portrait', type: 'image', src: 'assets/lifestyle-portrait-color.jpg', ratio: 1200 / 1600, focus: '50% 35%',
+  { id: 'portrait', brand: 'sport-life', type: 'image', src: 'assets/lifestyle-portrait-color.jpg', ratio: 1200 / 1600, focus: '50% 35%',
     tag: 'Comunidade', title: 'O movimento é para todos', caption: 'Começa aqui.' }
 ];
 
 /* Brand marks (files in assets/, black for light backgrounds, white for dark) */
 window.KURENT_BRANDS = {
-  'sport-life': { name: 'Sport-Life', black: 'assets/sport-life-wordmark-black.png', white: 'assets/sport-life-wordmark-white.png', ratio: 696 / 142 },
+  'sport-life': { name: 'Sport Life', black: 'assets/krt-logo-black.png', white: 'assets/krt-logo-white.png', ratio: 471 / 95 },
   'krt-team': { name: 'KRT team', black: 'assets/krt-team-wordmark-black.png', white: 'assets/krt-team-wordmark-white.png', ratio: 1086 / 145 }
 };
 
@@ -150,7 +151,7 @@ window.KURENT_BRANDS = {
 window.KURENT_TECH = {
   fecho:  { name: 'Fecho termocolado', text: 'Bolsos fechados, sem costura exposta.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M28 14v28M22 18h12M22 24h12M22 30h12M22 36h12"/></svg>' },
   cordao: { name: 'Cordão interior', text: 'Ajusta por dentro, não salta no treino.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M18 20h20"/><path d="M24 20c0 8-4 12-4 20M32 20c0 8 4 12 4 20"/></svg>' },
-  mar:    { name: 'Do treino ao mar', text: 'Seca rápido, vai da barra para a água.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M17 24c4-4 7 4 11 0s7 4 11 0M17 32c4-4 7 4 11 0s7 4 11 0"/></svg>' },
+  mar:    { name: 'Secagem rápida', text: 'Seca rápido, da barra para a água.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M17 24c4-4 7 4 11 0s7 4 11 0M17 32c4-4 7 4 11 0s7 4 11 0"/></svg>' },
   leve:   { name: 'Tecido leve', text: 'Respira e seca rápido, para treinar ao calor.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M20 30l8-12 8 12M23 26h10"/><path d="M19 38h18"/></svg>' },
   carga:  { name: 'Feito para carga', text: 'Costuras reforçadas para o cinto de lastro.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><circle cx="28" cy="22" r="5"/><path d="M28 27v12M22 33h12"/></svg>' },
   sempvc: { name: 'Estampa sem PVC', text: 'Tinta a água, sem plastisol.', icon: '<svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="3" width="36" height="50" rx="18"/><path d="M28 16c-5 7-7 10-7 14a7 7 0 0 0 14 0c0-4-2-7-7-14z"/><path d="M18 42L38 14"/></svg>' }

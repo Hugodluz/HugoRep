@@ -15,7 +15,7 @@
   const fmt = new Intl.NumberFormat(CFG.locale, { style: 'currency', currency: CFG.currency });
   const money = (n) => fmt.format(n);
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
-  const PILLAR_LABEL = { movement: 'Streetlifting', team: 'KRT team', krtp: 'Keep Rising Through Pain' };
+  const PILLAR_LABEL = { movement: 'Streetlifting', sportlife: 'Sport Life', team: 'KRT team', krtp: 'Keep Rising Through Pain' };
 
   const store = {
     get(key, fallback) {
@@ -77,7 +77,7 @@
               ${imgs.length > 1 ? `<span class="product-card__views" aria-hidden="true">${(p.imageLabels || []).join(' / ') || imgs.length + ' vistas'}</span>` : ''}
             </span>
             <span class="product-card__text">
-              ${p.brand ? brandImg(p.brand, 'black', 'product-card__brand') : ''}
+              ${p.brand ? brandImg(p.brand, grid.dataset.tone === 'white' ? 'white' : 'black', 'product-card__brand') : ''}
               <span class="product-card__name">${p.name}</span>
               <span class="product-card__price">${money(p.price)}</span>
             </span>

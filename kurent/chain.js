@@ -83,10 +83,10 @@
     // 1) preenchimento: desenhado elo a elo, cada parte recortada ao seu elo
     //    (e com o deslocamento da onda desse elo), para nunca sair da corrente
     const a = Math.min(fill.a, fill.b), b = Math.max(fill.a, fill.b);
-    ctx.fillStyle = INK;
     for (let i = 0; i < n; i++) {
       const g = geo[i];
       if (b <= g.s || a >= g.e) continue;
+      ctx.fillStyle = links[target].dataset.fill || INK;
       const x = g.x + dx(i), y = g.y + dy(i);
       ctx.save();
       rr(ctx, x, y, g.w, g.h, g.r);
@@ -116,7 +116,7 @@
       rctx.globalCompositeOperation = 'source-over';
       // contorno escuro só quando a água cobre o elo de ponta a ponta
       const full = Math.min(fill.a, fill.b) <= g.s + 2 && Math.max(fill.a, fill.b) >= g.e - 2;
-      rctx.lineWidth = STROKE; rctx.strokeStyle = full ? INK : LINE; rctx.stroke();
+      rctx.lineWidth = STROKE; rctx.strokeStyle = full ? (links[target].dataset.fill || INK) : LINE; rctx.stroke();
       rctx.restore();
     };
     for (let i = n - 1; i >= 0; i--) half(i, true);   // metades de cima: a esquerda por cima

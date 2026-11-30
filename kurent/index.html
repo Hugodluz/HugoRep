@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="styles.css?v=26">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -24,7 +24,8 @@
       </a>
 
       <nav class="nav" id="nav" aria-label="Principal">
-        <a href="#movement">Drop 01</a>
+        <a href="#movement">Streetlifting</a>
+        <a href="#sportlife">Sport Life</a>
         <a href="media.html">Media</a>
         <a href="#mission">Corrente</a>
         <a href="#athletes">Atletas</a>
@@ -60,19 +61,50 @@
         </div>
       </div>
       <div class="hero__chain">
-        <img src="assets/chain-linhas-light.png" alt="As três linhas da Kurent encadeadas: Streetlifting, a ativa; Do treino ao mar e KRT team, a seguir" width="621" height="61">
+        <nav class="hero-links" aria-label="As três linhas da Kurent">
+          <a class="hero-link hero-link--street" href="#movement">Streetlifting</a>
+          <a class="hero-link hero-link--sport" href="#sportlife">Sport Life</a>
+          <a class="hero-link hero-link--team" href="#athletes">KRT team</a>
+        </nav>
       </div>
     </section>
 
     <!-- ============ DROP 01 ============ -->
-    <section class="block" id="movement" aria-labelledby="movement-title">
+    <section class="block block--street" id="movement" aria-labelledby="movement-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label elo">Streetlifting · Drop 01</p>
+          <p class="block__label elo elo--light">Streetlifting · Drop 01</p>
           <h2 class="block__title" id="movement-title">Mãos sujas, técnica limpa.</h2>
-          <p class="block__intro">Roupa para quem treina com peso no cinto. O Drop 01 nasce do streetlifting e foi pensado para a barra, o fundo e o dia a seguir.</p>
+          <p class="block__intro">A linha construída para os atletas. Força, resistência e superação: a parte onde o esforço e a mentalidade importam. É a parte escura, antes de encontrar a luz.</p>
         </header>
-        <div class="tile-grid products" data-pillar="movement"></div>
+        <div class="tile-grid products" data-pillar="movement" data-tone="white"></div>
+      </div>
+    </section>
+
+    <!-- ============ DO ESCURO PARA A LUZ ============ -->
+    <div class="to-light" aria-hidden="false">
+      <p class="to-light__quote">Everything done in the dark will come to light.</p>
+    </div>
+
+    <!-- ============ SPORT LIFE ============ -->
+    <section class="block block--sportlife" id="sportlife" aria-labelledby="sportlife-title">
+      <div class="container">
+        <header class="block__head">
+          <p class="block__label block__label--mark"><img src="assets/krt-logo-black.png" alt="Sport Life" width="471" height="95"></p>
+          <h2 class="block__title" id="sportlife-title">Vida e movimento.</h2>
+          <p class="block__intro">A linha do dia a dia, para todas as pessoas. Corrida, natação, hiking, caminhadas longas: tudo o que é vida e movimento. É a parte da Kurent que traz luz.</p>
+          <ul class="sl-tags" aria-label="Atividades">
+            <li>Corrida</li><li>Natação</li><li>Hiking</li><li>Caminhada longa</li>
+          </ul>
+        </header>
+        <div class="sl-layout">
+          <div class="tile-grid sl-products products" data-pillar="sportlife"></div>
+          <div class="sl-mosaic">
+            <a class="sl-photo sl-photo--tall" href="media.html#rising"><img src="assets/lifestyle-boulders-full.jpg" alt="Alguém de pé entre rochas grandes numa floresta" loading="lazy"></a>
+            <a class="sl-photo" href="media.html#forest"><img src="assets/lifestyle-sport-life-back.jpg" alt="De costas, com a t-shirt Kurent Sport Life, entre rochas com musgo" loading="lazy"></a>
+            <a class="sl-photo" href="media.html#portrait"><img src="assets/lifestyle-portrait-color.jpg" alt="Retrato numa floresta com musgo" loading="lazy"></a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -183,25 +215,26 @@
         <div class="chain" data-chain>
           <canvas class="chain__canvas" aria-hidden="true"></canvas>
           <ol class="vertentes">
-          <li class="vertente vertente--active" tabindex="0" aria-current="true">
+          <li class="vertente vertente--active vertente--street" tabindex="0" aria-current="true" data-fill="#1F3A2E">
             <img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="vertente__mark vertente__mark--mono">
             <h3>Streetlifting</h3>
-            <p>Muscle-up, elevação, fundo e agachamento com carga. O desporto principal e o primeiro drop.</p>
+            <p>Construída para os atletas. Força, resistência e superação. A parte escura, antes de encontrar a luz.</p>
             <span class="vertente__state">Agora</span>
           </li>
-          <li class="vertente" tabindex="0">
+          <li class="vertente vertente--sport" tabindex="0" data-fill="#FFC94D">
             <img src="assets/krt-logo-black.png" alt="" width="471" height="95" class="vertente__mark vertente__mark--ovals">
-            <h3>Do treino ao mar</h3>
-            <p>Corrida e natação. Um kit leve que vai da barra para a água.</p>
-            <span class="vertente__state">A seguir</span>
+            <h3>Sport Life</h3>
+            <p>A linha do dia a dia, para todas as pessoas. Corrida, natação, hiking e caminhadas. A parte que traz luz.</p>
+            <span class="vertente__state">Agora</span>
           </li>
-          <li class="vertente" tabindex="0">
+          <li class="vertente vertente--team" tabindex="0" data-fill="#3A3E3C">
             <img src="assets/krt-team-wordmark-black.png" alt="" width="1086" height="145" class="vertente__mark vertente__mark--team">
             <h3>KRT team</h3>
             <p>Os atletas. A Kurent apoia quem treina a sério, desde a primeira sessão.</p>
             <span class="vertente__state">A seguir</span>
           </li>
         </ol>
+          <p class="chain__quote">Everything done in the dark will come to light.</p>
           <p class="chain__hint">Passa por cima de um elo, ou toca nele, e vê a corrente mexer.</p>
         </div>
       </div>
@@ -304,7 +337,8 @@
       <button class="side-menu__close" data-close aria-label="Fechar menu">&times;</button>
     </div>
     <nav class="side-menu__links" aria-label="Secções">
-      <a href="#movement" data-menu-link>Drop 01</a>
+      <a href="#movement" data-menu-link>Streetlifting</a>
+      <a href="#sportlife" data-menu-link>Sport Life</a>
       <a href="media.html">Media</a>
       <a href="#mission" data-menu-link>Corrente</a>
       <a href="#athletes" data-menu-link>Atletas</a>
@@ -393,9 +427,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=15"></script>
-  <script src="app.js?v=13"></script>
-  <script src="chain.js?v=1"></script>
+  <script src="data.js?v=16"></script>
+  <script src="app.js?v=14"></script>
+  <script src="chain.js?v=3"></script>
 </body>
 </html>
 

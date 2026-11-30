@@ -238,3 +238,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .end__btn, .slide__link { border-width: 2px; }
 .end__btn--solid:hover { background: #E3E0D9; border-color: #E3E0D9; }
 .slide__hint { font-family: var(--f-sans); letter-spacing: 0; text-transform: none; }
+
+
+/* Sport Life slides: the three-ovals mark */
+.slide__tag--mark img[alt="Sport Life"] { height: 16px; }

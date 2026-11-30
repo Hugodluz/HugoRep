@@ -937,3 +937,70 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 @media (max-width: 899px) {
   .hero--kurent .hero__photo::after { background: linear-gradient(180deg, rgba(13,13,13,0) 30%, rgba(13,13,13,.7) 60%, rgba(13,13,13,.85) 100%); }
 }
+
+
+/* =========================================================
+   LINHAS: Streetlifting (escuro: verde, preto, cinzento)
+           Sport Life (luz: cores vivas e claras)
+   ========================================================= */
+:root {
+  --st-green: #1F3A2E; --st-green-2: #2C4A3C; --st-black: #0D0D0D; --st-grey: #3A3E3C; --st-text: #C9CEC9;
+  --sl-sun: #FFC94D; --sl-sky: #8ED1F2; --sl-leaf: #A6DB7F; --sl-coral: #FF9A76; --sl-cream: #FFF7E6;
+}
+
+/* Hero: three line links */
+.hero-links { display: inline-flex; }
+.hero-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 2px solid rgba(237,235,230,.45); border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--mag); text-decoration: none; background: rgba(13,13,13,.35); transition: background .25s, color .25s, border-color .25s; }
+.hero-link + .hero-link { margin-left: -14px; }
+.hero-link--street { background: var(--st-green); border-color: var(--st-green); }
+.hero-link--sport { color: var(--sl-sun); border-color: var(--sl-sun); }
+.hero-link--sport:hover { background: var(--sl-sun); color: var(--st-black); }
+.hero-link--team:hover, .hero-link--street:hover { background: var(--mag); color: var(--st-black); border-color: var(--mag); }
+@media (max-width: 420px) { .hero-link { padding: 0 14px; font-size: 13px; min-height: 40px; } .hero-link + .hero-link { margin-left: -10px; } }
+
+/* Streetlifting section: dark */
+.block--street { background: linear-gradient(180deg, var(--st-black) 0%, #101a15 60%, var(--st-green) 140%) !important; color: var(--mag); padding-bottom: clamp(72px, 9vw, 128px); }
+.block--street .block__title { color: var(--mag); }
+.block--street .block__intro { color: var(--st-text); }
+.block--street .product-card__hit { color: var(--mag); }
+.block--street .product-card__price { color: var(--st-text); }
+.block--street .product-card__media { background: #E3E6E2 !important; }
+.block--street .product-card__views { color: var(--st-grey); }
+
+/* Transition band: from dark to light */
+.to-light { position: relative; padding: clamp(80px, 12vw, 160px) 16px; text-align: center; background: linear-gradient(180deg, var(--st-green) 0%, #6b7a52 35%, #f2d27e 75%, var(--sl-cream) 100%); }
+.to-light__quote { margin: 0 auto; max-width: 18ch; font-weight: 800; font-size: clamp(30px, 5vw, 64px); letter-spacing: -.035em; line-height: 1.05; color: var(--st-black); text-wrap: balance; }
+
+/* Sport Life section: light, vivid */
+.block--sportlife { background: var(--sl-cream) !important; padding-bottom: clamp(72px, 9vw, 128px); }
+.block--sportlife .block__label--mark img { height: clamp(30px, 3.4vw, 44px); width: auto; }
+.block--sportlife .block__title { color: var(--st-black); }
+.block--sportlife .block__intro { color: #4d4a42; }
+.sl-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 22px 0 0; padding: 0; }
+.sl-tags li { padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--st-black); }
+.sl-tags li:nth-child(1) { background: var(--sl-sun); }
+.sl-tags li:nth-child(2) { background: var(--sl-sky); }
+.sl-tags li:nth-child(3) { background: var(--sl-leaf); }
+.sl-tags li:nth-child(4) { background: var(--sl-coral); }
+.sl-layout { display: grid; gap: 16px; }
+@media (min-width: 900px) { .sl-layout { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; align-items: stretch; } }
+.sl-products { grid-template-columns: 1fr !important; }
+@media (max-width: 899px) { .sl-products { grid-template-columns: minmax(0, 1fr) !important; max-width: 420px; } }
+.block--sportlife .product-card__media { background: #fff !important; box-shadow: inset 0 0 0 2px var(--sl-sun); }
+.block--sportlife .product-card__price { color: #4d4a42; }
+.sl-mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 420px; }
+.sl-photo { position: relative; display: block; overflow: hidden; border-radius: 4px; background: var(--sl-sky); }
+.sl-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.sl-photo:hover img { transform: scale(1.04); }
+.sl-photo--tall { grid-row: 1 / 3; }
+@media (max-width: 599px) { .sl-mosaic { min-height: 360px; gap: 8px; } }
+
+/* Elos: Streetlifting fills dark green, Sport Life fills sun */
+.chain:not(.chain--live) .vertente--street.vertente--active { background: var(--st-green); border-color: var(--st-green); }
+
+.chain--live .vertente--sport.is-lit { color: var(--st-black); }
+.chain--live .vertente--sport.is-lit p { color: #3a3936; }
+.chain--live .vertente--sport.is-lit .vertente__mark { filter: none; opacity: 1; }
+.chain__quote { margin: 26px 0 0; font-weight: 800; font-size: clamp(18px, 2vw, 24px); letter-spacing: -.02em; color: var(--ink-k); }
+
+.vertente--team { --fill-none: 1; }
