@@ -21,7 +21,7 @@
       ? `<video src="${esc(it.src)}" poster="${esc(it.poster)}" muted loop playsinline preload="${i < 2 ? 'auto' : 'metadata'}" aria-label="${esc(it.title)}"></video>`
       : `<img src="${esc(it.src)}" alt="${esc(it.title)}" ${i < 2 ? '' : 'loading="lazy"'}>`;
     return `
-    <section class="slide${it.type === 'video' ? ' slide--clean' : ''}" id="${esc(it.id)}" data-index="${i}" data-type="${it.type}" style="--ratio:${it.ratio || 0.5625};--focus:${it.focus || '50% 50%'}" aria-label="${i + 1} of ${ITEMS.length}: ${esc(it.title)}">
+    <section class="slide" id="${esc(it.id)}" data-index="${i}" data-type="${it.type}" style="--ratio:${it.ratio || 0.5625};--focus:${it.focus || '50% 50%'}" aria-label="${i + 1} de ${ITEMS.length}: ${esc(it.title)}">
       <div class="slide__bg" style="background-image:url('${esc(bg)}')" aria-hidden="true"></div>
       <div class="slide__frame">
         <div class="slide__media">${media}</div>
@@ -38,13 +38,13 @@
 
   const s = CFG.socials || {};
   const endHTML = `
-    <section class="slide slide--end" id="more" data-index="${ITEMS.length}" aria-label="End of feed">
+    <section class="slide slide--end" id="more" data-index="${ITEMS.length}" aria-label="Fim">
       <div class="end slide__info" style="position:relative;left:auto;right:auto;bottom:auto;width:auto;max-width:none">
         <img class="end__mono" src="assets/krt-monogram-white.png" alt="" aria-hidden="true">
-        <h2 class="slide__title">Move with us.</h2>
+        <h2 class="slide__title">Entra na corrente.</h2>
         <div class="end__actions">
-          <a class="end__btn end__btn--solid" href="index.html#join">Join the waitlist</a>
-          <a class="end__btn" href="index.html#movement">Shop Movement</a>
+          <a class="end__btn end__btn--solid" href="index.html#join">Entrar na lista de espera</a>
+          <a class="end__btn" href="index.html#movement">Ver o Drop 01</a>
         </div>
       </div>
     </section>`;
@@ -55,7 +55,7 @@
   $('#mTotal').textContent = pad(ITEMS.length);
 
   // dots
-  $('#mDots').innerHTML = slides.map((sl, i) => `<li><button data-go="${i}" aria-label="Go to ${i < ITEMS.length ? esc(ITEMS[i].title) : 'end'}"></button></li>`).join('');
+  $('#mDots').innerHTML = slides.map((sl, i) => `<li><button data-go="${i}" aria-label="Ir para ${i < ITEMS.length ? esc(ITEMS[i].title) : 'o fim'}"></button></li>`).join('');
   const dots = $$('#mDots button');
 
   /* ---------- Active slide ---------- */

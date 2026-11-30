@@ -15,7 +15,7 @@
   const fmt = new Intl.NumberFormat(CFG.locale, { style: 'currency', currency: CFG.currency });
   const money = (n) => fmt.format(n);
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
-  const PILLAR_LABEL = { movement: 'Kurent Movement', team: 'Kurent Team', krtp: 'Keep Rising Through Pain' };
+  const PILLAR_LABEL = { movement: 'Streetlifting', team: 'KRT team', krtp: 'Keep Rising Through Pain' };
 
   const store = {
     get(key, fallback) {
@@ -45,7 +45,7 @@
       const label = p.imageLabels ? ' (' + (p.imageLabels[view] || '') + ')' : '';
       return `<img class="photo" src="${imgs[Math.min(view, imgs.length - 1)]}" alt="${p.name}${label}" loading="lazy">`;
     }
-    return `<div class="no-photo" role="img" aria-label="${p.name}: photo coming soon"><span>Photo coming soon</span></div>`;
+    return `<div class="no-photo" role="img" aria-label="${p.name}: fotografia em breve"><span>Fotografia em breve</span></div>`;
   }
 
 
@@ -73,8 +73,8 @@
             <span class="product-card__media${imgs.length > 1 ? ' has-alt' : ''}" data-art>
               ${productArt(p, ci)}
               ${imgs.length > 1 ? `<img class="photo photo--alt" src="${imgs[1]}" alt="" aria-hidden="true" loading="lazy">` : ''}
-              ${p.limited ? `<span class="badge badge--limited tile__badge">Limited</span>` : ''}
-              ${imgs.length > 1 ? `<span class="product-card__views" aria-hidden="true">${(p.imageLabels || []).join(' / ') || imgs.length + ' views'}</span>` : ''}
+              ${p.limited ? `<span class="badge badge--limited tile__badge">Edição limitada</span>` : ''}
+              ${imgs.length > 1 ? `<span class="product-card__views" aria-hidden="true">${(p.imageLabels || []).join(' / ') || imgs.length + ' vistas'}</span>` : ''}
             </span>
             <span class="product-card__text">
               ${p.brand ? brandImg(p.brand, 'black', 'product-card__brand') : ''}
@@ -142,16 +142,23 @@
     pm.product = p; pm.color = colorIdx; pm.size = null; pm.view = 0;
     const modal = $('#productModal');
     modal.dataset.pillar = p.pillar;
-    $('#pmPillar').innerHTML = p.brand ? brandImg(p.brand, 'black', 'pm__brand') : (PILLAR_LABEL[p.pillar] + (p.category === 'art' ? ' · Gallery' : ''));
+    $('#pmPillar').innerHTML = p.brand ? brandImg(p.brand, 'black', 'pm__brand') : (PILLAR_LABEL[p.pillar] + (p.category === 'art' ? ' · Galeria' : ''));
     $('#pmTitle').textContent = p.name;
-    $('#pmPrice').innerHTML = money(p.price) + (p.limited ? ` <span class="badge badge--limited">${p.edition === 1 ? '1 of 1' : 'Limited'}</span>` : '');
+    $('#pmPrice').innerHTML = money(p.price) + (p.limited ? ` <span class="badge badge--limited">${p.edition === 1 ? 'Peça única' : 'Edição limitada'}</span>` : '');
     $('#pmDesc').textContent = p.description;
     const meaning = $('#pmMeaning');
-    if (p.meaning) { meaning.hidden = false; meaning.innerHTML = `<span>Meaning</span><p>${p.meaning}</p>`; } else meaning.hidden = true;
+    if (p.meaning) { meaning.hidden = false; meaning.innerHTML = `<span>Significado</span><p>${p.meaning}</p>`; } else meaning.hidden = true;
     $('#pmDetails').innerHTML = p.details.map((d) => `<li>${d}</li>`).join('');
+    const TECH = window.KURENT_TECH || {};
+    const techBox = $('#pmTech');
+    if (techBox) {
+      const t = (p.tech || []).filter((k) => TECH[k]);
+      techBox.hidden = !t.length;
+      techBox.innerHTML = t.length ? `<p class="pm__label">${p.techNote || 'Especificação técnica'}</p><ul class="tech">${t.map((k) => `<li class="tech__item">${TECH[k].icon}<span><b>${TECH[k].name}</b>${TECH[k].text}</span></li>`).join('')}</ul>` : '';
+    }
     $('#pmStock').textContent = p.limited
-      ? (p.edition === 1 ? 'One piece only. Once it is gone, it is gone.' : `Limited edition of ${p.edition}. Will not be restocked.`)
-      : 'In stock. Ships in 2–4 business days (preview).';
+      ? (p.edition === 1 ? 'Peça única. Quando sair, não volta.' : `Edição limitada de ${p.edition} peças. Não volta a ser feita.`)
+      : 'Pré-visualização: o Drop 01 ainda está em produção.';
     renderPmOptions();
     showLayer(modal);
   }
@@ -160,20 +167,20 @@
     const p = pm.product;
     const views = imagesFor(p, pm.color);
     $('#pmMedia').innerHTML = productArt(p, pm.color, false, pm.view) + (views.length > 1
-      ? `<div class="pm__views" role="group" aria-label="Views">${views.map((src, k) => `<button class="pm__view${k === pm.view ? ' is-active' : ''}" data-view="${k}" aria-pressed="${k === pm.view}"><img src="${src}" alt=""><span>${(p.imageLabels && p.imageLabels[k]) || 'View ' + (k + 1)}</span></button>`).join('')}</div>`
+      ? `<div class="pm__views" role="group" aria-label="Vistas">${views.map((src, k) => `<button class="pm__view${k === pm.view ? ' is-active' : ''}" data-view="${k}" aria-pressed="${k === pm.view}"><img src="${src}" alt=""><span>${(p.imageLabels && p.imageLabels[k]) || 'Vista ' + (k + 1)}</span></button>`).join('')}</div>`
       : '');
     $$('#pmMedia [data-view]').forEach((b) => b.addEventListener('click', () => { pm.view = +b.dataset.view; renderPmOptions(); }));
     wireVideos($('#pmMedia'));
-    $('#pmColors').innerHTML = `<p class="pm__label">Colour: <strong>${p.colors[pm.color].name}</strong></p>
+    $('#pmColors').innerHTML = `<p class="pm__label">Cor: <strong>${p.colors[pm.color].name}</strong></p>
       <div class="swatches swatches--lg">${p.colors.map((c, i) => `<button class="swatch${i === pm.color ? ' is-active' : ''}" style="${swatchStyle(c.swatch)}" data-c="${i}" aria-label="${c.name}" aria-pressed="${i === pm.color}"></button>`).join('')}</div>`;
     $('#pmSizes').innerHTML = p.sizes.length
-      ? `<p class="pm__label">Size${pm.size ? `: <strong>${pm.size}</strong>` : ''}</p>
+      ? `<p class="pm__label">Tamanho${pm.size ? `: <strong>${pm.size}</strong>` : ''}</p>
          <div class="sizes">${p.sizes.map((s) => `<button class="size${s === pm.size ? ' is-active' : ''}" data-s="${s}" aria-pressed="${s === pm.size}">${s}</button>`).join('')}</div>`
       : '';
     $$('#pmColors [data-c]').forEach((b) => b.addEventListener('click', () => { pm.color = +b.dataset.c; pm.view = 0; renderPmOptions(); }));
     $$('#pmSizes [data-s]').forEach((b) => b.addEventListener('click', () => { pm.size = b.dataset.s; renderPmOptions(); }));
     const add = $('#pmAdd');
-    add.textContent = p.sizes.length && !pm.size ? 'Select a size' : (p.category === 'art' ? 'Reserve this piece' : 'Add to cart');
+    add.textContent = p.sizes.length && !pm.size ? 'Escolhe um tamanho' : (p.category === 'art' ? 'Reservar esta peça' : 'Adicionar ao carrinho');
   }
 
   $('#pmAdd').addEventListener('click', () => {
@@ -199,11 +206,11 @@
     const key = lineKey(id, color, size);
     const line = cart.find((l) => l.key === key);
     if (line) {
-      if (line.qty >= maxQty(p)) { toast(p.edition === 1 ? 'This piece is one of one: already in your cart.' : 'Maximum quantity reached for this item.'); return line.qty > 0; }
+      if (line.qty >= maxQty(p)) { toast(p.edition === 1 ? 'Peça única: já está no teu carrinho.' : 'Chegaste à quantidade máxima desta peça.'); return line.qty > 0; }
       line.qty++;
     } else cart.push({ key, id, color, size, qty: 1 });
     saveCart();
-    toast(`Added: ${p.name}`);
+    toast(`Adicionado: ${p.name}`);
     return true;
   }
   function saveCart() { store.set('kurent_cart', cart); renderCart(); }
@@ -224,7 +231,7 @@
 
     const items = $('#cartItems');
     if (!cart.length) {
-      items.innerHTML = `<div class="cart-empty"><p>Your cart is empty.</p><a href="#movement" class="btn btn--ghost btn--sm" data-close-cart>Start with Movement</a></div>`;
+      items.innerHTML = `<div class="cart-empty"><p>O teu carrinho está vazio.</p><a href="#movement" class="btn btn--ghost btn--sm" data-close-cart>Ver o Drop 01</a></div>`;
       $('#cartFoot').hidden = true;
     } else {
       items.innerHTML = cart.map((l) => {
@@ -236,24 +243,24 @@
             <p class="line__name">${p.name}</p>
             <p class="line__meta">${l.color}${l.size ? ' · ' + l.size : ''}</p>
             <div class="qty">
-              <button data-q="-1" aria-label="Decrease quantity">−</button>
+              <button data-q="-1" aria-label="Menos uma">−</button>
               <span>${l.qty}</span>
-              <button data-q="1" aria-label="Increase quantity" ${l.qty >= maxQty(p) ? 'disabled' : ''}>+</button>
+              <button data-q="1" aria-label="Mais uma" ${l.qty >= maxQty(p) ? 'disabled' : ''}>+</button>
             </div>
           </div>
           <div class="line__end">
             <p class="line__price">${money(p.price * l.qty)}</p>
-            <button class="line__remove" data-remove>Remove</button>
+            <button class="line__remove" data-remove>Remover</button>
           </div>
         </div>`;
       }).join('');
       $('#cartFoot').hidden = false;
     }
     $('#cartSubtotal').textContent = money(t.subtotal);
-    $('#cartShipping').textContent = t.subtotal === 0 ? '—' : t.shipping === 0 ? 'Free' : money(t.shipping);
+    $('#cartShipping').textContent = t.subtotal === 0 ? '—' : t.shipping === 0 ? 'Grátis' : money(t.shipping);
     $('#cartTotal').textContent = money(t.total);
     const left = CFG.freeShippingFrom - t.subtotal;
-    $('#shipNote').textContent = left > 0 ? `Add ${money(left)} more for free shipping.` : 'You get free shipping.';
+    $('#shipNote').textContent = left > 0 ? `Faltam ${money(left)} para o envio grátis.` : 'Tens envio grátis.';
 
     $$('.line').forEach((row) => {
       const line = cart.find((l) => l.key === row.dataset.key);
@@ -280,7 +287,7 @@
       <ul>${cart.map((l) => { const p = byId(l.id); return `<li><span>${l.qty} × ${p.name}<small>${l.color}${l.size ? ' · ' + l.size : ''}</small></span><span>${money(p.price * l.qty)}</span></li>`; }).join('')}</ul>
       <div class="totals">
         <div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
-        <div><span>Shipping</span><span>${t.shipping === 0 ? 'Free' : money(t.shipping)}</span></div>
+        <div><span>Envio</span><span>${t.shipping === 0 ? 'Grátis' : money(t.shipping)}</span></div>
         <div class="totals__grand"><span>Total</span><span>${money(t.total)}</span></div>
       </div>`;
   }
@@ -314,8 +321,8 @@
     const f = e.target;
     let ok = true;
     $$('input[required]', f).forEach((i) => {
-      let msg = i.value.trim() ? '' : 'Required';
-      if (!msg && i.type === 'email' && !emailOk(i.value.trim())) msg = 'Enter a valid email';
+      let msg = i.value.trim() ? '' : 'Obrigatório';
+      if (!msg && i.type === 'email' && !emailOk(i.value.trim())) msg = 'Escreve um email válido';
       ok = fieldError(i, msg) && ok;
     });
     if (!ok) { $('.has-error input', f).focus(); return; }
@@ -336,20 +343,20 @@
     const card = $('#co-card'), exp = $('#co-exp'), cvc = $('#co-cvc');
     let ok = true;
     const digits = card.value.replace(/\s/g, '');
-    ok = fieldError(card, digits.length < 16 ? 'Enter the 16-digit test card' : digits !== '4242424242424242' ? 'Test mode: use 4242 4242 4242 4242' : '') && ok;
+    ok = fieldError(card, digits.length < 16 ? 'Escreve os 16 dígitos do cartão de teste' : digits !== '4242424242424242' ? 'Modo de teste: usa 4242 4242 4242 4242' : '') && ok;
     const m = exp.value.match(/^(\d{2}) \/ (\d{2})$/);
-    let expMsg = 'Use MM / YY';
+    let expMsg = 'Usa MM / AA';
     if (m) {
       const mm = +m[1], yy = 2000 + +m[2];
       const now = new Date();
-      expMsg = mm < 1 || mm > 12 ? 'Invalid month' : (yy < now.getFullYear() || (yy === now.getFullYear() && mm < now.getMonth() + 1)) ? 'Card expired' : '';
+      expMsg = mm < 1 || mm > 12 ? 'Mês inválido' : (yy < now.getFullYear() || (yy === now.getFullYear() && mm < now.getMonth() + 1)) ? 'Cartão expirado' : '';
     }
     ok = fieldError(exp, expMsg) && ok;
-    ok = fieldError(cvc, cvc.value.length < 3 ? 'Enter 3–4 digits' : '') && ok;
+    ok = fieldError(cvc, cvc.value.length < 3 ? 'Escreve 3 ou 4 dígitos' : '') && ok;
     if (!ok) return;
 
     const btn = $('#coPay');
-    btn.disabled = true; btn.textContent = 'Processing…';
+    btn.disabled = true; btn.textContent = 'A processar…';
     setTimeout(() => {
       const order = 'KR-' + Date.now().toString(36).toUpperCase().slice(-6);
       const orders = store.get('kurent_test_orders', []);
@@ -366,7 +373,7 @@
   });
 
   // show total on the Pay button
-  const observer = new MutationObserver(() => { if (!$('#coPayment').hidden) $('#coPay').textContent = `Pay ${money(totals().total)}`; });
+  const observer = new MutationObserver(() => { if (!$('#coPayment').hidden) $('#coPay').textContent = `Pagar ${money(totals().total)}`; });
   observer.observe($('#coPayment'), { attributes: true, attributeFilter: ['hidden'] });
 
   /* ---------------- Waitlist ---------------- */
@@ -374,8 +381,8 @@
   wl.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = $('#wl-name'), email = $('#wl-email');
-    let ok = fieldError(name, name.value.trim() ? '' : 'Tell us your first name');
-    ok = fieldError(email, !email.value.trim() ? 'Email is required' : !emailOk(email.value.trim()) ? 'Enter a valid email' : '') && ok;
+    let ok = fieldError(name, name.value.trim() ? '' : 'Diz-nos o teu primeiro nome');
+    ok = fieldError(email, !email.value.trim() ? 'O email é obrigatório' : !emailOk(email.value.trim()) ? 'Escreve um email válido' : '') && ok;
     if (!ok) { $('.has-error input', wl).focus(); return; }
 
     const ig = $('#wl-ig').value.trim().replace(/^@?/, '@');
@@ -389,7 +396,7 @@
     };
 
     const btn = $('button[type=submit]', wl);
-    btn.disabled = true; btn.textContent = 'Joining…';
+    btn.disabled = true; btn.textContent = 'A entrar…';
 
     const list = store.get('kurent_waitlist', []);
     if (!list.some((x) => x.email === entry.email)) list.push(entry);
@@ -404,8 +411,8 @@
         });
         if (!res.ok) throw new Error(res.status);
       } catch (err) {
-        btn.disabled = false; btn.textContent = 'Join the waitlist';
-        toast('Something went wrong. Please try again.');
+        btn.disabled = false; btn.textContent = 'Entrar na lista de espera';
+        toast('Algo correu mal. Tenta outra vez.');
         return;
       }
     }
@@ -494,7 +501,7 @@
     const slot = $('#videoSlot');
     if (CFG.youtubeId) {
       slot.hidden = false;
-      slot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeId)}?rel=0" title="Kurent featured video" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      slot.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(CFG.youtubeId)}?rel=0" title="Vídeo em destaque Kurent" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     } else {
       slot.hidden = true;
       return;
@@ -516,7 +523,7 @@
         </div>
         <span class="tile__text">
           <span class="tile__title">${a.name}</span>
-          <span class="tile__sub">${a.discipline}${a.base ? ' · ' + a.base : ''}</span>
+          <span class="tile__sub">${a.discipline} · ${a.base}</span>
         </span>
       </article>`).join('');
   }

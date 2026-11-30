@@ -5,13 +5,13 @@
    Desktop: framed item + text beside it + side navigation.
    ========================================================= */
 :root {
-  --bg: #0b0b0b;
-  --ink: #f5f3ef;
+  --bg: #0D0D0D;
+  --ink: #EDEBE6;
   --muted: rgba(245, 243, 239, .68);
-  --brown: #7a5a3c;
-  --brown-light: #a98563;
-  --f-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --brown: #3A3936;
+  --brown-light: #EDEBE6;
+  --f-sans: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --f-mono: 'Inter', 'Helvetica Neue', Arial, system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --vh: 100vh;
   --bar-h: 64px;
@@ -108,7 +108,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .slide.is-paused .slide__state { opacity: 1; transform: none; }
 
 /* ---------- End card ---------- */
-.slide--end { background: radial-gradient(ellipse 70% 60% at 30% 80%, rgba(122, 90, 60, .45), transparent 65%), #0b0b0b; }
+.slide--end { background: #0D0D0D; }
 .end { position: relative; z-index: 2; width: min(560px, calc(100% - 40px)); text-align: left; }
 .end .slide__title { font-size: clamp(36px, 9vw, 72px); }
 .end__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -164,7 +164,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .slide__info { left: calc(100% + var(--info-gap)); width: var(--info-w); }
   .slide__title { font-size: 40px; }
 }
-.slide__tag { color: #c9a57f; }
+.slide__tag { color: rgba(237,235,230,.7); }
 
 /* ---------- Minimal pass: less text, more image ---------- */
 .mbar { background: none; }
@@ -232,6 +232,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 768px) { .slide__tag--mark img { height: 14px; } }
 .end__mono { display: block; height: 64px; width: auto; margin: 0 auto 22px; opacity: .9; }
 
-
-/* Video slides: just the video, nothing on top */
-.slide--clean .slide__info, .slide--clean .slide__media::after, .slide--clean .slide__media::before { display: none; }
+/* Sistema gráfico Kurent v1: elo, frase normal, lock-up */
+.slide__tag:not(.slide__tag--mark) { display: inline-flex; align-items: center; min-height: 26px; padding: 0 11px; border: 1.5px solid currentColor; border-radius: 999px; font-family: var(--f-sans); font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.mbar__logo-img { height: 26px !important; }
+.end__btn, .slide__link { border-width: 2px; }
+.end__btn--solid:hover { background: #E3E0D9; border-color: #E3E0D9; }
+.slide__hint { font-family: var(--f-sans); letter-spacing: 0; text-transform: none; }

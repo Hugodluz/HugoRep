@@ -1,43 +1,42 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
+<html lang="pt">
 <head>
   <meta charset="UTF-8">
-  <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kurent — Spritu forti, menti forti</title>
-  <meta name="description" content="Kurent: movement clothing. Join the waitlist for the first drop.">
-  <meta name="theme-color" content="#0b0b0b">
+  <title>Kurent Preview</title>
+  <meta name="description" content="Kurent: roupa de movimento. Entra na lista de espera do Drop 01.">
+  <meta name="theme-color" content="#0D0D0D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Saltar para o conteúdo</a>
 
   <!-- ============ HEADER ============ -->
   <header class="header" id="top">
     <div class="header__inner">
-      <a href="#top" class="logo" aria-label="Kurent home">
-        <img class="logo__img" src="assets/krt-logo-black.png" alt="Kurent" width="471" height="95">
+      <a href="#top" class="logo" aria-label="Kurent, início">
+        <img class="logo__img logo__img--lockup" src="assets/kurent-lockup-black.png" alt="Kurent" width="884" height="288">
       </a>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <a href="#movement">Movement</a>
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#movement">Drop 01</a>
         <a href="media.html">Media</a>
-        <a href="#mission">Mission</a>
-        <a href="#athletes">Athletes</a>
-        <a href="#join" class="nav__join">Join</a>
+        <a href="#mission">Corrente</a>
+        <a href="#athletes">Atletas</a>
+        <a href="#join" class="nav__join">Lista de espera</a>
       </nav>
 
       <div class="header__actions">
-        <button class="cart-btn" id="cartOpen" aria-label="Open cart" aria-controls="cartDrawer">
+        <button class="cart-btn" id="cartOpen" aria-label="Abrir carrinho" aria-controls="cartDrawer">
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
           <span class="cart-btn__count" id="cartCount">0</span>
         </button>
-        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sideMenu">
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sideMenu">
           <span></span><span></span>
         </button>
       </div>
@@ -45,95 +44,93 @@
   </header>
 
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero">
-      <div class="hero__grain" aria-hidden="true"></div>
-      <div class="hero__photo" aria-hidden="true"><img src="assets/lifestyle-boulders-full.jpg" alt="" fetchpriority="high"></div>
+    <!-- ============ HERO: treino real, frase em crioulo, a corrente das linhas ============ -->
+    <section class="hero hero--kurent">
+      <div class="hero__photo" aria-hidden="true">
+        <video class="hero__video" src="assets/hero-muscle-up.mp4" poster="assets/hero-muscle-up-poster.jpg" autoplay muted loop playsinline></video>
+      </div>
       <div class="hero__inner">
-        <p class="eyebrow reveal">Vida e Movimento</p>
-        <h1 class="hero__title reveal">
-          <span>Keep</span>
-          <span>Rising</span>
-          <span>Through</span>
-          <span class="hero__title--outline">Pain.</span>
+        <h1 class="hero__title hero__title--kr">
+          <span class="kr">Spritu forti,</span>
+          <span class="kr">menti forti.</span>
         </h1>
-        <p class="hero__lede reveal">Movement clothing.</p>
-        <div class="hero__ctas reveal">
-          <a href="#join" class="btn btn--light">Join the waitlist</a>
-          <a href="#movement" class="btn btn--ghost">Explore the drop</a>
+        <div class="hero__ctas">
+          <a href="#join" class="btn btn--light">Entrar na lista de espera</a>
+          <a href="#movement" class="btn btn--ghost">Ver o Drop 01</a>
         </div>
       </div>
-      <div class="hero__pillars reveal" aria-hidden="true">
-        <img class="hero__mono" src="assets/krt-monogram-white.png" alt="" width="163" height="282">
-        <span>Spritu forti</span><span class="dot"></span><span>Menti forti</span>
+      <div class="hero__chain">
+        <img src="assets/chain-linhas-light.png" alt="As três linhas da Kurent encadeadas: Streetlifting, a ativa; Do treino ao mar e KRT team, a seguir" width="621" height="61">
       </div>
     </section>
 
-    <!-- ============ MOVEMENT (shop grid) ============ -->
+    <!-- ============ DROP 01 ============ -->
     <section class="block" id="movement" aria-labelledby="movement-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label reveal">Kurent Movement</p>
-          <h2 class="block__title reveal" id="movement-title">Spritu forti, menti forti</h2>
-          <p class="block__intro reveal">It doesn't matter how you move, only that you do. Clothes for a life full of experience, health and energy.</p>
+          <p class="block__label elo">Streetlifting · Drop 01</p>
+          <h2 class="block__title" id="movement-title">Mãos sujas, técnica limpa.</h2>
+          <p class="block__intro">Roupa para quem treina com peso no cinto. O Drop 01 nasce do streetlifting e foi pensado para a barra, o fundo e o dia a seguir.</p>
         </header>
         <div class="tile-grid products" data-pillar="movement"></div>
       </div>
     </section>
 
-    <!-- ============ MEDIA (stories carousel) ============ -->
+    <!-- ============ MEDIA ============ -->
     <section class="block" id="media" aria-labelledby="media-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label reveal">Kurent Media</p>
-          <h2 class="block__title reveal" id="media-title">See it moving</h2>
-          <a class="block__more reveal" href="media.html">Open Kurent Media <span aria-hidden="true">&rarr;</span></a>
+          <p class="block__label elo">Kurent Media</p>
+          <h2 class="block__title" id="media-title">Treinos reais, sem filtro.</h2>
+          <a class="block__more" href="media.html">Abrir Kurent Media</a>
         </header>
-        <div class="media__video reveal" id="videoSlot" hidden>
-          <!-- Filled by app.js only when CONFIG.youtubeId is set -->
+        <div class="media__video" id="videoSlot" hidden>
+          <!-- Preenchido por app.js só quando CONFIG.youtubeId existe -->
         </div>
       </div>
       <div class="carousel" data-carousel>
-        <div class="carousel__track" data-track tabindex="0" aria-label="Kurent stories">
-          <a class="tile tile--story tile--clean" href="media.html#training">
-            <video class="media-video" src="assets/training-weighted-pullup.mp4" poster="assets/training-weighted-pullup-poster.jpg" muted loop playsinline preload="metadata" aria-label="Weighted pull-ups at the gym"></video>
+        <div class="carousel__track" data-track tabindex="0" aria-label="Histórias Kurent">
+          <a class="tile tile--story" href="media.html#training">
+            <video class="media-video" src="assets/training-weighted-pullup.mp4" poster="assets/training-weighted-pullup-poster.jpg" muted loop playsinline preload="metadata" aria-label="Elevações com carga no ginásio"></video>
+            <span class="tile__text"><span class="tile__title">Treino: elevações com carga</span></span>
           </a>
           <a class="tile tile--story" href="media.html#chalk">
-            <img src="assets/training-chalk-hands.jpg" alt="Chalked hands resting on a weight plate" loading="lazy">
-            <span class="tile__text"><span class="tile__title">Chalk before the work</span></span>
+            <img src="assets/training-chalk-hands.jpg" alt="Mãos com magnésio pousadas num disco" loading="lazy">
+            <span class="tile__text"><span class="tile__title">Magnésio antes do trabalho</span></span>
           </a>
-          <a class="tile tile--story tile--clean" href="media.html#tee-concept">
-            <video class="media-video" src="assets/sport-life-tee-concept.mp4" poster="assets/sport-life-tee-concept-poster.jpg" muted loop playsinline preload="metadata" aria-label="Kurent Sport Life tee, front and back"></video>
+          <a class="tile tile--story" href="media.html#tee-concept">
+            <video class="media-video" src="assets/sport-life-tee-concept.mp4" poster="assets/sport-life-tee-concept-poster.jpg" muted loop playsinline preload="metadata" aria-label="T-shirt Kurent Sport Life, frente e costas"></video>
+            <span class="tile__text"><span class="tile__title">Conceito: a t-shirt Sport Life</span></span>
           </a>
           <a class="tile tile--story" href="media.html#plate">
-            <img src="assets/training-plate-monogram.jpg" alt="Athlete in a KRT tank holding a weight plate on a dip belt" loading="lazy">
-            <span class="tile__text"><span class="tile__title">Loaded up</span></span>
+            <img src="assets/training-plate-monogram.jpg" alt="Atleta com regata KRT segura um disco no cinto de lastro" loading="lazy">
+            <span class="tile__text"><span class="tile__title">Com carga</span></span>
           </a>
           <a class="tile tile--story" href="media.html#forest">
-            <img src="assets/lifestyle-sport-life-back.jpg" alt="Back view of someone wearing the Kurent Sport Life tee among mossy boulders" loading="lazy">
-            <span class="tile__text"><span class="tile__title">Spritu forti in the forest</span></span>
+            <img src="assets/lifestyle-sport-life-back.jpg" alt="De costas, com a t-shirt Kurent Sport Life, entre rochas com musgo" loading="lazy">
+            <span class="tile__text"><span class="tile__title">Spritu forti na floresta</span></span>
           </a>
           <a class="tile tile--story" href="media.html#dirty-hands">
-            <img src="assets/gym-plates-chain.jpg" alt="Weight plates and a dip chain on the gym floor" loading="lazy">
-            <span class="tile__text"><span class="tile__title">Dirty hands, clean form</span></span>
+            <img src="assets/gym-plates-chain.jpg" alt="Discos e a corrente do cinto no chão do ginásio" loading="lazy">
+            <span class="tile__text"><span class="tile__title">Mãos sujas, técnica limpa</span></span>
           </a>
           <a class="tile tile--story" href="media.html#dip-belt">
-            <img src="assets/training-dip-belt.jpg" alt="Athlete setting up a dip belt with a plate" loading="lazy">
-            <span class="tile__text"><span class="tile__title">Chain on, head down</span></span>
+            <img src="assets/training-dip-belt.jpg" alt="Atleta a preparar o cinto de lastro com um disco" loading="lazy">
+            <span class="tile__text"><span class="tile__title">Corrente posta, cabeça baixa</span></span>
           </a>
           <a class="tile tile--story" href="media.html#rising">
-            <img src="assets/lifestyle-boulders-full.jpg" alt="Someone standing among large boulders in a forest" loading="lazy">
+            <img src="assets/lifestyle-boulders-full.jpg" alt="Alguém de pé entre rochas grandes numa floresta" loading="lazy">
             <span class="tile__text"><span class="tile__title">Keep rising through pain</span></span>
           </a>
         </div>
         <div class="container carousel__controls">
-          <button class="carousel__btn" data-prev aria-label="Previous">&larr;</button>
-          <button class="carousel__btn" data-next aria-label="Next">&rarr;</button>
+          <button class="carousel__btn" data-prev aria-label="Anterior">&larr;</button>
+          <button class="carousel__btn" data-next aria-label="Seguinte">&rarr;</button>
           <div class="carousel__progress" aria-hidden="true"><span data-progress></span></div>
         </div>
       </div>
       <div class="container">
-        <ul class="social-row reveal">
+        <ul class="social-row">
           <li><a href="#" data-social="instagram">Instagram</a></li>
           <li><a href="#" data-social="tiktok">TikTok</a></li>
           <li><a href="#" data-social="youtube">YouTube</a></li>
@@ -142,51 +139,98 @@
       </div>
     </section>
 
-    <!-- ============ MISSION ============ -->
+    <!-- ============ A CORRENTE: missão e valores ============ -->
     <section class="block" id="mission" aria-labelledby="mission-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label reveal">Our mission</p>
-          <h2 class="block__title reveal" id="mission-title">To get people moving, and to keep them rising</h2>
+          <p class="block__label elo">A nossa corrente</p>
+          <h2 class="block__title" id="mission-title">Primeiro o trabalho. Depois o luxo, partilhado com os nossos.</h2>
+          <p class="block__intro">Kurent vem de corrente: a do mar e a do cinto de lastro. Queremos provar que é possível criar do zero e viver daquilo que se ama, com roupa e uma comunidade que põem as pessoas em movimento.</p>
         </header>
-        <div class="split">
-          <figure class="tile tile--static split__media reveal">
-            <img src="assets/lifestyle-portrait-color.jpg" alt="Portrait of a person in a black tee and red headscarf in a mossy forest" loading="lazy">
+
+        <div class="values">
+          <div class="values__chain" role="img" aria-label="Os cinco valores encadeados como elos: Evolução diária, Ambição com respeito, Confiança, Criatividade, Irmandade">
+            <img class="on-light" src="assets/chain-valores-dark.png" alt="" width="1097" height="61">
+          </div>
+          <dl class="values__list">
+            <div><dt>Evolução diária</dt><dd>Ser melhor do que ontem.</dd></div>
+            <div><dt>Ambição com respeito</dt><dd>Avançar atrás dos objetivos sem pisar ninguém.</dd></div>
+            <div><dt>Confiança</dt><dd>Acreditar em si.</dd></div>
+            <div><dt>Criatividade</dt><dd>Fazer à sua maneira.</dd></div>
+            <div><dt>Irmandade</dt><dd>Crescer juntos, ser leal e levar os nossos connosco.</dd></div>
+          </dl>
+        </div>
+
+        <div class="split split--homes">
+          <figure class="tile tile--static split__media">
+            <img src="assets/lifestyle-portrait-color.jpg" alt="Retrato de uma pessoa com t-shirt preta e lenço vermelho numa floresta com musgo" loading="lazy">
           </figure>
-          <ol class="points">
-            <li class="reveal"><span class="points__num">01</span><h3>Move every day</h3><p>Health, energy and experience come from motion. We make the clothes, you choose the movement.</p></li>
-            <li class="reveal"><span class="points__num">02</span><h3>Back the dreamers</h3><p>Our athletes chase a professional future. Kurent stands behind them, from the first session onwards.</p></li>
-            <li class="reveal"><span class="points__num">03</span><h3>Free the mind</h3><p>Through self-expression, we turn pain into strength and fear into fuel.</p></li>
-            <li class="reveal"><span class="points__num">04</span><h3>Tested in the work</h3><p>Every piece is worn in training before it reaches you. If it does not hold up there, it does not ship.</p></li>
-          </ol>
+          <div class="homes">
+            <p class="homes__kr">Mon sujo, dinhero limpo.</p>
+            <p>A Kurent não é contra o luxo. É contra o luxo sem trabalho por trás.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ ATHLETES (grid) ============ -->
+    <!-- ============ AS TRÊS LINHAS ============ -->
+    <section class="block block--lines" id="linhas" aria-labelledby="lines-title">
+      <div class="container">
+        <header class="block__head">
+          <p class="block__label elo">As linhas</p>
+          <h2 class="block__title" id="lines-title">Uma corrente, três elos.</h2>
+        </header>
+        <div class="chain" data-chain>
+          <canvas class="chain__canvas" aria-hidden="true"></canvas>
+          <ol class="vertentes">
+          <li class="vertente vertente--active" tabindex="0" aria-current="true">
+            <img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="vertente__mark vertente__mark--mono">
+            <h3>Streetlifting</h3>
+            <p>Muscle-up, elevação, fundo e agachamento com carga. O desporto principal e o primeiro drop.</p>
+            <span class="vertente__state">Agora</span>
+          </li>
+          <li class="vertente" tabindex="0">
+            <img src="assets/krt-logo-black.png" alt="" width="471" height="95" class="vertente__mark vertente__mark--ovals">
+            <h3>Do treino ao mar</h3>
+            <p>Corrida e natação. Um kit leve que vai da barra para a água.</p>
+            <span class="vertente__state">A seguir</span>
+          </li>
+          <li class="vertente" tabindex="0">
+            <img src="assets/krt-team-wordmark-black.png" alt="" width="1086" height="145" class="vertente__mark vertente__mark--team">
+            <h3>KRT team</h3>
+            <p>Os atletas. A Kurent apoia quem treina a sério, desde a primeira sessão.</p>
+            <span class="vertente__state">A seguir</span>
+          </li>
+        </ol>
+          <p class="chain__hint">Passa por cima de um elo, ou toca nele, e vê a corrente mexer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ATLETAS ============ -->
     <section class="block" id="athletes" aria-labelledby="athletes-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label block__label--mark reveal"><img src="assets/krt-team-wordmark-black.png" alt="KRT team" width="1096" height="213"></p>
-          <h2 class="block__title block__title--sub reveal" id="athletes-title">Athletes</h2>
+          <p class="block__label block__label--mark"><img src="assets/krt-team-wordmark-black.png" alt="KRT team" width="1086" height="145"></p>
+          <h2 class="block__title block__title--sub" id="athletes-title">Atletas</h2>
         </header>
         <div class="tile-grid" id="athletesGrid"></div>
       </div>
     </section>
 
-    <!-- ============ WAITLIST ============ -->
+    <!-- ============ LISTA DE ESPERA ============ -->
     <section class="block block--last" id="join" aria-labelledby="join-title">
       <div class="container">
         <div class="join-panel">
           <header class="block__head block__head--tight">
-            <p class="block__label reveal">The waitlist</p>
-            <h2 class="block__title reveal" id="join-title">Be first in line</h2>
-            <p class="block__intro reveal">Early access to the first drop, launch news and things we only share with the list. No spam, ever.</p>
+            <p class="block__label elo elo--light">Lista de espera</p>
+            <h2 class="block__title" id="join-title">Entra na corrente.</h2>
+            <p class="block__intro">Acesso antecipado ao Drop 01, novidades do lançamento e o que só partilhamos com a lista. Sem spam.</p>
           </header>
 
-          <form class="form reveal" id="waitlistForm" novalidate>
+          <form class="form" id="waitlistForm" novalidate>
             <div class="field">
-              <label for="wl-name">First name</label>
+              <label for="wl-name">Primeiro nome</label>
               <input id="wl-name" name="firstName" type="text" autocomplete="given-name" required>
               <span class="field__error" aria-live="polite"></span>
             </div>
@@ -196,29 +240,29 @@
               <span class="field__error" aria-live="polite"></span>
             </div>
             <div class="field">
-              <label for="wl-ig">Instagram <span class="optional">(optional)</span></label>
-              <input id="wl-ig" name="instagram" type="text" placeholder="@yourhandle" autocomplete="off">
+              <label for="wl-ig">Instagram <span class="optional">(opcional)</span></label>
+              <input id="wl-ig" name="instagram" type="text" placeholder="@oteuuser" autocomplete="off">
             </div>
-            <button type="submit" class="btn btn--light btn--block">Join the waitlist</button>
-            <p class="form__note">By joining you agree to receive emails from Kurent. Unsubscribe anytime.</p>
+            <button type="submit" class="btn btn--light btn--block">Entrar na lista de espera</button>
+            <p class="form__note">Ao entrar aceitas receber emails da Kurent. Podes sair quando quiseres.</p>
           </form>
 
           <div class="form-success" id="waitlistSuccess" hidden>
-            <img class="form-success__mark" src="assets/krt-monogram-black.png" alt="" aria-hidden="true" width="163" height="282">
-            <h3>You're on the list, <span data-name></span>.</h3>
-            <p>We'll email you before the first drop goes live. Spritu forti, menti forti.</p>
+            <img class="form-success__mark" src="assets/krt-monogram-white.png" alt="" aria-hidden="true" width="163" height="282">
+            <h3>Estás na lista, <span data-name></span>.</h3>
+            <p>Mandamos-te um email antes de o Drop 01 sair. Spritu forti, menti forti.</p>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ============ FOOTER: lock-up ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <div>
-        <a href="#top" class="logo logo--footer"><img class="logo__img" src="assets/krt-logo-black.png" alt="Kurent" width="471" height="95"></a>
-        <p class="footer__tag">Vida e Movimento</p>
+      <div class="footer__lockup">
+        <img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="footer__mono">
+        <p class="footer__word">KURENT</p>
       </div>
       <ul class="footer__socials">
         <li><a href="#" data-social="instagram">Instagram</a></li>
@@ -226,15 +270,15 @@
         <li><a href="#" data-social="youtube">YouTube</a></li>
         <li><a href="#" data-social="strava">Strava</a></li>
       </ul>
-      <p class="footer__legal">© <span id="year"></span> Kurent. Preview store: test data only, no real payments.</p>
+      <p class="footer__legal">© <span id="year"></span> Kurent. Loja de pré-visualização: dados de teste, sem pagamentos reais.</p>
     </div>
   </footer>
 
-  <!-- ============ PRODUCT MODAL ============ -->
+  <!-- ============ PRODUTO ============ -->
   <div class="overlay" id="overlay" hidden></div>
 
   <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
-    <button class="modal__close" data-close aria-label="Close">×</button>
+    <button class="modal__close" data-close aria-label="Fechar">×</button>
     <div class="pm">
       <div class="pm__media" id="pmMedia"></div>
       <div class="pm__info">
@@ -246,27 +290,28 @@
         <div class="pm__opts" id="pmColors"></div>
         <div class="pm__opts" id="pmSizes"></div>
         <p class="pm__stock" id="pmStock"></p>
-        <button class="btn btn--light btn--block" id="pmAdd">Add to cart</button>
+        <button class="btn btn--light btn--block" id="pmAdd">Adicionar ao carrinho</button>
         <ul class="pm__details" id="pmDetails"></ul>
+        <div class="pm__tech" id="pmTech" hidden></div>
       </div>
     </div>
   </div>
 
-  <!-- ============ SIDE MENU (mobile) ============ -->
+  <!-- ============ MENU LATERAL ============ -->
   <aside class="drawer side-menu" id="sideMenu" aria-label="Menu" aria-hidden="true">
     <div class="side-menu__head">
-      <a href="#top" class="logo" data-menu-link><img class="logo__img" src="assets/krt-logo-black.png" alt="Kurent" width="471" height="95"></a>
-      <button class="side-menu__close" data-close aria-label="Close menu">&times;</button>
+      <a href="#top" class="logo" data-menu-link><img class="logo__img logo__img--lockup" src="assets/kurent-lockup-black.png" alt="Kurent" width="884" height="288"></a>
+      <button class="side-menu__close" data-close aria-label="Fechar menu">&times;</button>
     </div>
-    <nav class="side-menu__links" aria-label="Sections">
-      <a href="#movement" data-menu-link>Movement</a>
+    <nav class="side-menu__links" aria-label="Secções">
+      <a href="#movement" data-menu-link>Drop 01</a>
       <a href="media.html">Media</a>
-      <a href="#mission" data-menu-link>Mission</a>
-      <a href="#athletes" data-menu-link>Athletes</a>
-      <a href="#join" data-menu-link>Join</a>
+      <a href="#mission" data-menu-link>Corrente</a>
+      <a href="#athletes" data-menu-link>Atletas</a>
+      <a href="#join" data-menu-link>Lista de espera</a>
     </nav>
     <div class="side-menu__foot">
-      <p>Follow</p>
+      <p>Segue</p>
       <ul class="side-menu__socials">
         <li><a href="#" data-social="instagram">Instagram</a></li>
         <li><a href="#" data-social="tiktok">TikTok</a></li>
@@ -276,70 +321,70 @@
     </div>
   </aside>
 
-  <!-- ============ CART DRAWER ============ -->
+  <!-- ============ CARRINHO ============ -->
   <aside class="drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="drawer__head">
-      <h3 id="cartTitle">Your cart</h3>
-      <button class="drawer__close" data-close aria-label="Close cart">×</button>
+      <h3 id="cartTitle">O teu carrinho</h3>
+      <button class="drawer__close" data-close aria-label="Fechar carrinho">×</button>
     </div>
     <div class="drawer__body" id="cartItems"></div>
     <div class="drawer__foot" id="cartFoot">
       <div class="totals">
-        <div><span>Subtotal</span><span id="cartSubtotal">€0.00</span></div>
-        <div><span>Shipping</span><span id="cartShipping">—</span></div>
-        <div class="totals__grand"><span>Total</span><span id="cartTotal">€0.00</span></div>
+        <div><span>Subtotal</span><span id="cartSubtotal">0,00 €</span></div>
+        <div><span>Envio</span><span id="cartShipping">—</span></div>
+        <div class="totals__grand"><span>Total</span><span id="cartTotal">0,00 €</span></div>
       </div>
       <p class="drawer__note" id="shipNote"></p>
-      <button class="btn btn--light btn--block" id="checkoutBtn">Checkout</button>
+      <button class="btn btn--light btn--block" id="checkoutBtn">Finalizar compra</button>
     </div>
   </aside>
 
-  <!-- ============ CHECKOUT ============ -->
+  <!-- ============ CHECKOUT (modo de teste) ============ -->
   <div class="modal modal--checkout" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
-    <button class="modal__close" data-close aria-label="Close">×</button>
+    <button class="modal__close" data-close aria-label="Fechar">×</button>
     <div class="co">
       <div class="co__main">
-        <h3 id="coTitle">Checkout</h3>
+        <h3 id="coTitle">Finalizar compra</h3>
         <ol class="co__steps" id="coSteps">
-          <li class="is-active">Details</li><li>Payment</li><li>Done</li>
+          <li class="is-active">Dados</li><li>Pagamento</li><li>Feito</li>
         </ol>
 
         <form id="coDetails" class="co__form" novalidate>
           <div class="grid-2">
-            <div class="field"><label for="co-first">First name</label><input id="co-first" name="first" required autocomplete="given-name"><span class="field__error"></span></div>
-            <div class="field"><label for="co-last">Last name</label><input id="co-last" name="last" required autocomplete="family-name"><span class="field__error"></span></div>
+            <div class="field"><label for="co-first">Nome</label><input id="co-first" name="first" required autocomplete="given-name"><span class="field__error"></span></div>
+            <div class="field"><label for="co-last">Apelido</label><input id="co-last" name="last" required autocomplete="family-name"><span class="field__error"></span></div>
           </div>
           <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"><span class="field__error"></span></div>
-          <div class="field"><label for="co-address">Address</label><input id="co-address" name="address" required autocomplete="street-address"><span class="field__error"></span></div>
+          <div class="field"><label for="co-address">Morada</label><input id="co-address" name="address" required autocomplete="street-address"><span class="field__error"></span></div>
           <div class="grid-3">
-            <div class="field"><label for="co-city">City</label><input id="co-city" name="city" required autocomplete="address-level2"><span class="field__error"></span></div>
-            <div class="field"><label for="co-zip">Postal code</label><input id="co-zip" name="zip" required autocomplete="postal-code"><span class="field__error"></span></div>
-            <div class="field"><label for="co-country">Country</label>
-<input id="co-country" name="country" required autocomplete="country-name"><span class="field__error"></span>
+            <div class="field"><label for="co-city">Cidade</label><input id="co-city" name="city" required autocomplete="address-level2"><span class="field__error"></span></div>
+            <div class="field"><label for="co-zip">Código postal</label><input id="co-zip" name="zip" required autocomplete="postal-code"><span class="field__error"></span></div>
+            <div class="field"><label for="co-country">País</label>
+              <input id="co-country" name="country" required autocomplete="country-name"><span class="field__error"></span>
             </div>
           </div>
-          <button type="submit" class="btn btn--light btn--block">Continue to payment</button>
+          <button type="submit" class="btn btn--light btn--block">Continuar para pagamento</button>
         </form>
 
         <form id="coPayment" class="co__form" novalidate hidden>
-          <div class="test-banner">Test mode. Use card <code>4242 4242 4242 4242</code>, any future date, any CVC. Nothing is charged.</div>
-          <div class="field"><label for="co-card">Card number</label><input id="co-card" name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="field__error"></span></div>
+          <div class="test-banner">Modo de teste. Usa o cartão <code>4242 4242 4242 4242</code>, qualquer data futura e qualquer CVC. Nada é cobrado.</div>
+          <div class="field"><label for="co-card">Número do cartão</label><input id="co-card" name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="field__error"></span></div>
           <div class="grid-2">
-            <div class="field"><label for="co-exp">Expiry</label><input id="co-exp" name="exp" placeholder="MM / YY" autocomplete="off" required><span class="field__error"></span></div>
+            <div class="field"><label for="co-exp">Validade</label><input id="co-exp" name="exp" placeholder="MM / AA" autocomplete="off" required><span class="field__error"></span></div>
             <div class="field"><label for="co-cvc">CVC</label><input id="co-cvc" name="cvc" inputmode="numeric" placeholder="123" autocomplete="off" required><span class="field__error"></span></div>
           </div>
           <div class="co__btns">
-            <button type="button" class="btn btn--ghost" id="coBack">Back</button>
-            <button type="submit" class="btn btn--light" id="coPay">Pay</button>
+            <button type="button" class="btn btn--ghost" id="coBack">Voltar</button>
+            <button type="submit" class="btn btn--light" id="coPay">Pagar</button>
           </div>
         </form>
 
         <div id="coDone" class="co__done" hidden>
-          <span class="form-success__icon" aria-hidden="true">✦</span>
-          <h4>Order confirmed</h4>
-          <p>Thank you, <span data-co-name></span>. Your order <strong data-co-order></strong> is in.</p>
-          <p class="muted">A confirmation would be sent to <span data-co-email></span>. This is a preview store: no payment was taken and nothing will ship.</p>
-          <button class="btn btn--light" data-close>Keep exploring</button>
+          <img class="co__done-mono" src="assets/krt-monogram-black.png" alt="" aria-hidden="true" width="163" height="282">
+          <h4>Encomenda confirmada</h4>
+          <p>Obrigado, <span data-co-name></span>. A tua encomenda <strong data-co-order></strong> está registada.</p>
+          <p class="muted">A confirmação seria enviada para <span data-co-email></span>. Esta loja é uma pré-visualização: nenhum pagamento foi feito e nada será enviado.</p>
+          <button class="btn btn--light" data-close>Continuar a ver</button>
         </div>
       </div>
       <aside class="co__summary" id="coSummary"></aside>
@@ -348,7 +393,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=14"></script>
+  <script src="data.js?v=15"></script>
   <script src="app.js?v=13"></script>
+  <script src="chain.js?v=1"></script>
 </body>
 </html>
+
+</body></html>
