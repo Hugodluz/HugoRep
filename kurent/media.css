@@ -242,3 +242,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* Sport Life slides: the three-ovals mark */
 .slide__tag--mark img[alt="Sport Life"] { height: 16px; }
+
+/* Landscape items (videos 16:9): keep the frame inside the screen, at its real ratio */
+@media (min-width: 768px) {
+  .slide__frame { height: calc(min(var(--fw), 100vw - 160px) / var(--ratio)); max-height: var(--fh); }
+}
+@media (min-width: 1200px) {
+  .slide { --fwmax: calc(100vw - 2 * (var(--info-w) + var(--info-gap)) - 140px); }
+  .slide__frame { width: min(var(--fw), var(--fwmax)); height: calc(min(var(--fw), var(--fwmax)) / var(--ratio)); }
+}
