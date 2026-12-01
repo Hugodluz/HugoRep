@@ -5,10 +5,30 @@
    ========================================================= */
 
 window.KURENT_CONFIG = {
-  currency: 'EUR',
-  locale: 'pt-PT',            // preços como 35,00 €
-  freeShippingFrom: 100,      // placeholder
-  shippingFlat: 5.9,          // placeholder
+  currency: 'CVE',            // escudo cabo-verdiano: preços como 3.900 CVE
+  locale: 'pt-PT',
+
+  /* PRÉ-ENCOMENDA ----------------------------------------------------
+     Como funciona: a pessoa escolhe as peças, envia o pedido (fica guardado),
+     e a reserva só fica confirmada quando paga o sinal. Sem sinal dentro do
+     prazo, a reserva é cancelada. Produzimos pelas reservas confirmadas.   */
+  preorder: {
+    open: true,                       // false fecha a pré-encomenda no site
+    city: 'Praia, Santiago',          // única zona de venda e entrega
+    depositPct: 50,                   // sinal em % do total (arredondado às centenas)
+    depositHours: 48,                 // prazo para pagar o sinal
+    maxPerItem: 3,                    // máximo de unidades por peça e tamanho
+    deadline: '',                     // data de fecho, ex. '2027-01-31' (vazio = sem data)
+    whatsapp: '',                     // número WhatsApp da Kurent, só dígitos com indicativo, ex. '2389XXXXXX'
+    paymentMethods: ['Transferência bancária', 'Vinti4', 'Numerário no levantamento'],
+    delivery: [
+      { id: 'pickup', label: 'Levantamento num ponto na Praia', price: 0 },
+      { id: 'delivery', label: 'Entrega na Praia', price: 0 }      // placeholder: definir preço
+    ],
+    // Site público: endereço da Google Apps Script web app (ver preorder/README.md).
+    // Vazio: no link de pré-visualização do Claude os pedidos vão para a base de dados do artifact.
+    endpoint: ''
+  },
 
   // Next limited drop (used by any product with limited: true and the KRTP countdown)
   nextDropDate: '2027-02-14T19:00:00Z',
@@ -33,7 +53,8 @@ window.KURENT_CONFIG = {
 /*
   PRODUCT FIELDS
   id, pillar ('movement' | 'team' | 'krtp'), category ('apparel' | 'art')
-  name, price (EUR placeholder), description, details[]
+  name, price (CVE, placeholder até definirem os preços reais), description, details[]
+  preorder: true  -> pode ser pré-encomendado; false -> só em exposição ("Em breve")
   colors: [{ name, swatch, art }]  -> 'art' drives the placeholder illustration
   sizes: [] (empty for art)
   shape / art: no longer used for images (kept for reference)
@@ -54,7 +75,8 @@ window.KURENT_PRODUCTS = [
     category: 'apparel',
     brand: 'sport-life',
     name: 'T-shirt Kurent Sport Life',
-    price: 35,
+    price: 3900,
+    preorder: true,
     images: { Preto: ['assets/mockup-sport-life-tee-back.jpg'] },
     description: 'A primeira peça da Sport Life. T-shirt de algodão pesado com o print Kurent Sport Life nas costas: estrelas, logótipo KRT, monograma e EST. 2026.',
     details: ['Malha de algodão pesado', 'Corte largo, ligeiramente quadrado', 'Print nas costas: Kurent Sport Life', 'Drop 01: sem limite de peças'],
@@ -67,7 +89,8 @@ window.KURENT_PRODUCTS = [
     category: 'apparel',
     brand: 'krt-team',
     name: 'T-shirt Dirty Hands Clean Form',
-    price: 35,
+    price: 3900,
+    preorder: true,
     images: { Preto: ['assets/mockup-dirty-hands-tee.jpg'] },
     description: 'T-shirt preta com "Dirty Hands Clean Form" no peito e o monograma KRT por baixo. A peça do desafio.',
     details: ['Malha de algodão', 'Corte largo', 'Print no peito com monograma KRT', 'Etiqueta KRT team na gola'],
@@ -80,7 +103,8 @@ window.KURENT_PRODUCTS = [
     category: 'apparel',
     brand: 'krt-team',
     name: 'Calção Monograma',
-    price: 45,
+    price: 5000,
+    preorder: true,
     images: { Preto: ['assets/mockup-shorts.jpg'] },
     description: 'Calção preto de treino, comprido até à praia, com o monograma KRT na perna esquerda. Vai da barra para o mar.',
     details: ['Tecido leve de treino', 'Entreperna de 7"', 'Elástico com cordão interior', 'Monograma KRT, perna esquerda'],
@@ -95,7 +119,8 @@ window.KURENT_PRODUCTS = [
     category: 'apparel',
     brand: 'krt-team',
     name: 'Casaco Mon Sujo Dinhero Limpo',
-    price: 120,
+    price: 13200,
+    preorder: true,
     images: { Grafite: ['assets/mockup-jacket-front.jpg', 'assets/mockup-jacket-back.jpg'] },
     imageLabels: ['Frente', 'Costas'],
     description: 'Casaco com capuz em dois tons. Logótipo KRT e monograma à frente; "Mon Sujo Dinhero Limpo" com a letra Sportlife nas costas.',

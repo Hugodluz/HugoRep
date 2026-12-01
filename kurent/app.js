@@ -1,5 +1,5 @@
 /* =========================================================
-   KURENT — app logic (mock store, cart, checkout, waitlist)
+   KURENT — app logic (loja, pré-encomenda, lista de espera)
    ========================================================= */
 (function () {
   'use strict';
@@ -12,8 +12,10 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
-  const fmt = new Intl.NumberFormat(CFG.locale, { style: 'currency', currency: CFG.currency });
-  const money = (n) => fmt.format(n);
+  const fmt = CFG.currency === 'CVE' ? null : new Intl.NumberFormat(CFG.locale, { style: 'currency', currency: CFG.currency });
+  const PO = CFG.preorder || { open: false, depositPct: 50, depositHours: 48, maxPerItem: 3, delivery: [], paymentMethods: [] };
+  const canPreorder = (p) => PO.open !== false && p.preorder !== false;
+  const money = (n) => fmt ? fmt.format(n) : String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' CVE';
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
   const PILLAR_LABEL = { movement: 'Streetlifting', sportlife: 'Sport Life', team: 'KRT team', krtp: 'Keep Rising Through Pain' };
 
@@ -68,12 +70,12 @@
       grid.innerHTML = items.map(({ p, ci, split }) => {
         const imgs = imagesFor(p, ci);
         return `
-        <article class="card product-card reveal" data-id="${p.id}" data-color="${ci}">
+        <article class="card product-card reveal${canPreorder(p) ? '' : ' product-card--soon'}" data-id="${p.id}" data-color="${ci}">
           <button class="product-card__hit" data-open="${p.id}" aria-label="View ${p.name}">
             <span class="product-card__media${imgs.length > 1 ? ' has-alt' : ''}" data-art>
               ${productArt(p, ci)}
               ${imgs.length > 1 ? `<img class="photo photo--alt" src="${imgs[1]}" alt="" aria-hidden="true" loading="lazy">` : ''}
-              ${p.limited ? `<span class="badge badge--limited tile__badge">Edição limitada</span>` : ''}
+              ${canPreorder(p) ? '<span class="badge--preorder">Pré-encomenda</span>' : '<span class="badge--soon">Em breve</span>'}
               ${imgs.length > 1 ? `<span class="product-card__views" aria-hidden="true">${(p.imageLabels || []).join(' / ') || imgs.length + ' vistas'}</span>` : ''}
             </span>
             <span class="product-card__text">
@@ -158,7 +160,7 @@
     }
     $('#pmStock').textContent = p.limited
       ? (p.edition === 1 ? 'Peça única. Quando sair, não volta.' : `Edição limitada de ${p.edition} peças. Não volta a ser feita.`)
-      : 'Pré-visualização: o Drop 01 ainda está em produção.';
+      : (canPreorder(p) ? `Pré-encomenda: reservas agora, pagas ${PO.depositPct}% de sinal depois de confirmarmos contigo. Entrega na Praia.` : 'Em exposição: esta peça ainda não está disponível para pré-encomenda.');
     renderPmOptions();
     showLayer(modal);
   }
@@ -180,11 +182,13 @@
     $$('#pmColors [data-c]').forEach((b) => b.addEventListener('click', () => { pm.color = +b.dataset.c; pm.view = 0; renderPmOptions(); }));
     $$('#pmSizes [data-s]').forEach((b) => b.addEventListener('click', () => { pm.size = b.dataset.s; renderPmOptions(); }));
     const add = $('#pmAdd');
-    add.textContent = p.sizes.length && !pm.size ? 'Escolhe um tamanho' : (p.category === 'art' ? 'Reservar esta peça' : 'Adicionar ao carrinho');
+    add.disabled = !canPreorder(p);
+    add.textContent = !canPreorder(p) ? 'Em breve' : (p.sizes.length && !pm.size ? 'Escolhe um tamanho' : 'Adicionar à pré-encomenda');
   }
 
   $('#pmAdd').addEventListener('click', () => {
     const p = pm.product;
+    if (!canPreorder(p)) return;
     if (p.sizes.length && !pm.size) {
       $('#pmSizes').classList.remove('shake'); void $('#pmSizes').offsetWidth; $('#pmSizes').classList.add('shake');
       return;
@@ -199,7 +203,7 @@
   /* ---------------- Cart ---------------- */
   let cart = store.get('kurent_cart', []);
   const lineKey = (id, color, size) => [id, color, size || ''].join('|');
-  const maxQty = (p) => (p.edition === 1 ? 1 : p.category === 'art' ? 2 : 10);
+  const maxQty = () => PO.maxPerItem || 3;
 
   function addToCart(id, color, size) {
     const p = byId(id);
@@ -210,16 +214,17 @@
       line.qty++;
     } else cart.push({ key, id, color, size, qty: 1 });
     saveCart();
-    toast(`Adicionado: ${p.name}`);
+    toast(`Adicionado à pré-encomenda: ${p.name}`);
     return true;
   }
   function saveCart() { store.set('kurent_cart', cart); renderCart(); }
 
   function totals() {
     const subtotal = cart.reduce((s, l) => s + byId(l.id).price * l.qty, 0);
-    const shipping = subtotal === 0 ? 0 : subtotal >= CFG.freeShippingFrom ? 0 : CFG.shippingFlat;
-    return { subtotal, shipping, total: subtotal + shipping, count: cart.reduce((s, l) => s + l.qty, 0) };
+    const deposit = Math.round((subtotal * (PO.depositPct || 0) / 100) / 100) * 100;
+    return { subtotal, deposit, total: subtotal, count: cart.reduce((s, l) => s + l.qty, 0) };
   }
+
 
   function renderCart() {
     cart = cart.filter((l) => byId(l.id)); // drop products removed from data.js
@@ -231,7 +236,7 @@
 
     const items = $('#cartItems');
     if (!cart.length) {
-      items.innerHTML = `<div class="cart-empty"><p>O teu carrinho está vazio.</p><a href="#movement" class="btn btn--ghost btn--sm" data-close-cart>Ver o Drop 01</a></div>`;
+      items.innerHTML = `<div class="cart-empty"><p>Ainda não escolheste nenhuma peça.</p><a href="#movement" class="btn btn--ghost btn--sm" data-close-cart>Ver as peças</a></div>`;
       $('#cartFoot').hidden = true;
     } else {
       items.innerHTML = cart.map((l) => {
@@ -257,10 +262,7 @@
       $('#cartFoot').hidden = false;
     }
     $('#cartSubtotal').textContent = money(t.subtotal);
-    $('#cartShipping').textContent = t.subtotal === 0 ? '—' : t.shipping === 0 ? 'Grátis' : money(t.shipping);
-    $('#cartTotal').textContent = money(t.total);
-    const left = CFG.freeShippingFrom - t.subtotal;
-    $('#shipNote').textContent = left > 0 ? `Faltam ${money(left)} para o envio grátis.` : 'Tens envio grátis.';
+    $('#cartTotal').textContent = money(t.deposit);
 
     $$('.line').forEach((row) => {
       const line = cart.find((l) => l.key === row.dataset.key);
@@ -278,103 +280,195 @@
   function openCart() { showLayer($('#cartDrawer')); }
   $('#cartOpen').addEventListener('click', openCart);
 
-  /* ---------------- Checkout (simulated) ---------------- */
-  const co = { details: null };
+  /* ---------------- Pré-encomenda ----------------
+     Guardar: 1) PO.endpoint (Google Apps Script, site público) ou
+              2) base de dados do artifact (link de pré-visualização do Claude).
+     A confirmação só aparece depois de o pedido ficar guardado. */
+  const fieldError = (input, msg) => {
+    const field = input.closest('.field');
+    if (field) {
+      field.classList.toggle('has-error', !!msg);
+      const err = $('.field__error', field);
+      if (err) err.textContent = msg || '';
+    }
+    return !msg;
+  };
+  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const normPhone = (v) => {
+    let d = String(v || '').replace(/[^\d+]/g, '');
+    if (d.startsWith('+')) d = d.slice(1);
+    if (d.startsWith('00')) d = d.slice(2);
+    if (d.length === 7) d = '238' + d;              // número local de Cabo Verde
+    return d;
+  };
+  const phoneOk = (d) => /^238\d{7}$/.test(d) || /^\d{9,15}$/.test(d);
+  const newOrderId = () => {
+    const t = Date.now().toString(36).toUpperCase().slice(-5);
+    const r = Math.random().toString(36).slice(2, 5).toUpperCase();
+    return 'PE-' + t + r;
+  };
+  const waLink = (text) => PO.whatsapp ? `https://wa.me/${PO.whatsapp}?text=${encodeURIComponent(text)}` : '';
+
+  function renderTerms() {
+    const deliveryBox = $('#coDelivery');
+    deliveryBox.innerHTML = (PO.delivery || []).map((d, k) => `<label><input type="radio" name="delivery" value="${esc(d.id)}" ${k === 0 ? 'checked' : ''}> <span>${esc(d.label)}${d.price ? ' · ' + money(d.price) : ''}</span></label>`).join('');
+    $('#coTerms').innerHTML = `<p>Condições da pré-encomenda</p><ul>
+      <li>Venda e entrega só na ${esc(PO.city || 'Praia')}.</li>
+      <li>O pedido só fica confirmado depois de pagares o sinal de ${PO.depositPct}% (${esc((PO.paymentMethods || []).join(', '))}).</li>
+      <li>Tens ${PO.depositHours} horas para pagar o sinal depois do nosso contacto. Sem sinal, a reserva é cancelada.</li>
+      <li>O sinal não é devolvido se desistires depois de confirmada a produção.</li>
+      <li>Máximo de ${maxQty()} unidades por peça e tamanho.${PO.deadline ? ' Pré-encomenda aberta até ' + esc(PO.deadline) + '.' : ''}</li>
+      <li>Os preços podem ainda ser ajustados antes da confirmação; avisamos sempre antes de pagares.</li>
+    </ul>`;
+  }
 
   function renderSummary() {
     const t = totals();
-    $('#coSummary').innerHTML = `<h4>Order summary</h4>
-      <ul>${cart.map((l) => { const p = byId(l.id); return `<li><span>${l.qty} × ${p.name}<small>${l.color}${l.size ? ' · ' + l.size : ''}</small></span><span>${money(p.price * l.qty)}</span></li>`; }).join('')}</ul>
+    $('#coSummary').innerHTML = `<h4>Resumo</h4>
+      <ul>${cart.map((l) => { const p = byId(l.id); return `<li><span>${l.qty} × ${esc(p.name)}<small>${esc(l.color)}${l.size ? ' · ' + esc(l.size) : ''}</small></span><span>${money(p.price * l.qty)}</span></li>`; }).join('')}</ul>
       <div class="totals">
-        <div><span>Subtotal</span><span>${money(t.subtotal)}</span></div>
-        <div><span>Envio</span><span>${t.shipping === 0 ? 'Grátis' : money(t.shipping)}</span></div>
-        <div class="totals__grand"><span>Total</span><span>${money(t.total)}</span></div>
+        <div><span>Total</span><span>${money(t.total)}</span></div>
+        <div class="totals__grand"><span>Sinal (${PO.depositPct}%) a pagar depois</span><span>${money(t.deposit)}</span></div>
       </div>`;
   }
 
-  function setStep(n) {
-    $$('#coSteps li').forEach((li, i) => { li.classList.toggle('is-active', i === n); li.classList.toggle('is-done', i < n); });
-    $('#coDetails').hidden = n !== 0;
-    $('#coPayment').hidden = n !== 1;
-    $('#coDone').hidden = n !== 2;
-    $('#coSummary').hidden = n === 2;
+  $$('#coDetails input, #coDetails textarea').forEach((el) => el.addEventListener('input', () => fieldError(el, '')));
+  $('#co-accept').addEventListener('change', () => { $('#co-accept-error').textContent = ''; });
+
+  function showStep(done) {
+    $('.co__lede').hidden = !!done;
+    $('#coDetails').hidden = !!done;
+    $('#coDone').hidden = !done;
+    $('#coSummary').hidden = !!done;
   }
+
+  $$('[data-deposit-pct]').forEach((el) => { el.textContent = PO.depositPct; });
+  $$('[data-deposit-hours]').forEach((el) => { el.textContent = PO.depositHours; });
 
   $('#checkoutBtn').addEventListener('click', () => {
     if (!cart.length) return;
+    if (PO.open === false) { toast('A pré-encomenda está fechada de momento.'); return; }
+    renderTerms();
     renderSummary();
-    setStep(0);
+    $('#coError').hidden = true;
+    showStep(false);
     showLayer($('#checkoutModal'));
   });
 
-  function fieldError(input, msg) {
-    const field = input.closest('.field');
-    field.classList.toggle('has-error', !!msg);
-    const err = $('.field__error', field);
-    if (err) err.textContent = msg || '';
-    return !msg;
-  }
-  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  /* storage */
+  let dbP = null, userP = null;
+  const getCap = (name) => (window.claude && typeof window.claude.use === 'function') ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+  const getDb = () => (dbP = dbP || getCap('db'));
+  const getUser = () => (userP = userP || getCap('user'));
 
-  $('#coDetails').addEventListener('submit', (e) => {
+  async function saveToEndpoint(order) {
+    const res = await fetch(PO.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(order) });
+    if (!res.ok) throw new Error('http_' + res.status);
+    let body = null;
+    try { body = await res.json(); } catch (e) { /* not JSON */ }
+    if (!body || body.ok !== true) throw new Error((body && body.error) || 'not_confirmed');
+  }
+
+  async function saveToDb(order) {
+    const db = await getDb();
+    const user = await getUser();
+    if (!db || !user) throw new Error('no_storage');
+    const uid = await user.id();
+    if (!uid) throw new Error('no_user');
+    const ref = db.doc('preorders/' + uid);
+    let snap = null;
+    try { snap = await ref.get(); } catch (e) { snap = null; }
+    const prev = snap && snap.exists ? (snap.data() || {}) : {};
+    const orders = Array.isArray(prev.orders) ? prev.orders.slice() : [];
+    if (orders.some((o) => o.id === order.id)) return;      // already saved (retry)
+    orders.push(order);
+    await ref.set({ orders, updatedAt: new Date().toISOString() });
+    // read back: confirm the order is really stored
+    const check = await ref.get();
+    const saved = check && check.exists && (check.data().orders || []).some((o) => o.id === order.id);
+    if (!saved) throw new Error('not_confirmed');
+  }
+
+  async function saveOrder(order) {
+    if (PO.endpoint) return saveToEndpoint(order);
+    return saveToDb(order);
+  }
+
+  let pending = store.get('kurent_preorder_pending', null);   // order kept until it is stored
+
+  function readForm(f) {
+    const fd = new FormData(f);
+    return {
+      name: String(fd.get('name') || '').trim(),
+      phone: normPhone(fd.get('phone')),
+      email: String(fd.get('email') || '').trim().toLowerCase(),
+      zone: String(fd.get('zone') || '').trim(),
+      delivery: String(fd.get('delivery') || ''),
+      notes: String(fd.get('notes') || '').trim()
+    };
+  }
+
+  $('#coDetails').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target;
+    const c = readForm(f);
     let ok = true;
-    $$('input[required]', f).forEach((i) => {
-      let msg = i.value.trim() ? '' : 'Obrigatório';
-      if (!msg && i.type === 'email' && !emailOk(i.value.trim())) msg = 'Escreve um email válido';
-      ok = fieldError(i, msg) && ok;
-    });
-    if (!ok) { $('.has-error input', f).focus(); return; }
-    co.details = Object.fromEntries(new FormData(f));
-    setStep(1);
-    $('#co-card').focus();
-  });
+    ok = fieldError($('#co-name'), c.name.length < 3 ? 'Escreve o teu nome' : '') && ok;
+    ok = fieldError($('#co-phone'), !phoneOk(c.phone) ? 'Escreve um número válido (ex.: 9XX XX XX)' : '') && ok;
+    ok = fieldError($('#co-email'), c.email && !emailOk(c.email) ? 'Escreve um email válido' : '') && ok;
+    ok = fieldError($('#co-zone'), c.zone.length < 2 ? 'Diz-nos a tua zona na Praia' : '') && ok;
+    const accepted = $('#co-accept').checked;
+    $('#co-accept-error').textContent = accepted ? '' : 'Tens de aceitar as condições para enviar.';
+    if (!ok || !accepted) { const first = $('.has-error input', f) || $('#co-accept'); if (first) first.focus(); return; }
+    if (!cart.length) return;
 
-  $('#coBack').addEventListener('click', () => setStep(0));
+    const t = totals();
+    const sameCart = pending && JSON.stringify(pending.items.map((x) => [x.productId, x.size, x.qty])) === JSON.stringify(cart.map((l) => [l.id, l.size, l.qty]));
+    const order = (sameCart && pending.customer.phone === c.phone) ? pending : {
+      id: newOrderId(),
+      createdAt: new Date().toISOString(),
+      status: 'pendente',
+      customer: c,
+      items: cart.map((l) => { const p = byId(l.id); return { productId: p.id, name: p.name, color: l.color, size: l.size || '', qty: l.qty, unitPrice: p.price }; }),
+      total: t.total,
+      deposit: t.deposit,
+      depositPct: PO.depositPct,
+      currency: CFG.currency,
+      city: PO.city || '',
+      source: location.hostname || 'site'
+    };
+    pending = order; store.set('kurent_preorder_pending', order);
 
-  // light input formatting
-  $('#co-card').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim(); });
-  $('#co-exp').addEventListener('input', (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + ' / ' + d.slice(2) : d; });
-  $('#co-cvc').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
-
-  $('#coPayment').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const card = $('#co-card'), exp = $('#co-exp'), cvc = $('#co-cvc');
-    let ok = true;
-    const digits = card.value.replace(/\s/g, '');
-    ok = fieldError(card, digits.length < 16 ? 'Escreve os 16 dígitos do cartão de teste' : digits !== '4242424242424242' ? 'Modo de teste: usa 4242 4242 4242 4242' : '') && ok;
-    const m = exp.value.match(/^(\d{2}) \/ (\d{2})$/);
-    let expMsg = 'Usa MM / AA';
-    if (m) {
-      const mm = +m[1], yy = 2000 + +m[2];
-      const now = new Date();
-      expMsg = mm < 1 || mm > 12 ? 'Mês inválido' : (yy < now.getFullYear() || (yy === now.getFullYear() && mm < now.getMonth() + 1)) ? 'Cartão expirado' : '';
-    }
-    ok = fieldError(exp, expMsg) && ok;
-    ok = fieldError(cvc, cvc.value.length < 3 ? 'Escreve 3 ou 4 dígitos' : '') && ok;
-    if (!ok) return;
-
-    const btn = $('#coPay');
-    btn.disabled = true; btn.textContent = 'A processar…';
-    setTimeout(() => {
-      const order = 'KR-' + Date.now().toString(36).toUpperCase().slice(-6);
-      const orders = store.get('kurent_test_orders', []);
-      orders.push({ order, at: new Date().toISOString(), customer: co.details, lines: cart, totals: totals() });
-      store.set('kurent_test_orders', orders);
-      $('[data-co-name]').textContent = co.details.first;
-      $('[data-co-email]').textContent = co.details.email;
-      $('[data-co-order]').textContent = order;
+    const btn = $('#coSubmit');
+    btn.disabled = true; btn.textContent = 'A registar…';
+    $('#coError').hidden = true;
+    try {
+      await saveOrder(order);
+      pending = null; store.set('kurent_preorder_pending', null);
+      const mine = store.get('kurent_preorders', []); mine.push({ id: order.id, createdAt: order.createdAt }); store.set('kurent_preorders', mine);
+      $('[data-co-name]').textContent = c.name.split(' ')[0];
+      $('[data-co-order]').textContent = order.id;
+      $('[data-co-phone]').textContent = '+' + c.phone;
+      $('[data-co-deposit]').textContent = money(order.deposit);
+      $('[data-co-hours]').textContent = PO.depositHours;
+      const wa = waLink(`Olá Kurent! Fiz a pré-encomenda ${order.id} em nome de ${c.name}.`);
+      const waBtn = $('#coWhats'); waBtn.hidden = !wa; if (wa) waBtn.href = wa;
       cart = []; saveCart();
-      $('#coPayment').reset(); $('#coDetails').reset();
-      btn.disabled = false; btn.textContent = 'Pay';
-      setStep(2);
-    }, 1200);
+      f.reset();
+      showStep(true);
+    } catch (err) {
+      const code = String((err && (err.code || err.message)) || '');
+      const wa = waLink(`Olá Kurent! Quero fazer uma pré-encomenda (${order.id}): ` + order.items.map((x) => `${x.qty}× ${x.name} ${x.size}`).join(', '));
+      const why = code === 'no_storage' || code === 'no_user'
+        ? 'Neste momento não conseguimos registar pedidos a partir daqui.'
+        : (code === 'not_granted' || code === 'permission_denied' ? 'Não tens permissão para registar pedidos nesta página.' : 'Não foi possível registar o pedido.');
+      $('#coError').innerHTML = `${esc(why)} O teu pedido não se perdeu: carrega outra vez em "Enviar pré-encomenda".${wa ? ` Ou <a href="${esc(wa)}" target="_blank" rel="noopener">envia-nos pelo WhatsApp</a>.` : ''}`;
+      $('#coError').hidden = false;
+    } finally {
+      btn.disabled = false; btn.textContent = 'Enviar pré-encomenda';
+    }
   });
-
-  // show total on the Pay button
-  const observer = new MutationObserver(() => { if (!$('#coPayment').hidden) $('#coPay').textContent = `Pagar ${money(totals().total)}`; });
-  observer.observe($('#coPayment'), { attributes: true, attributeFilter: ['hidden'] });
 
   /* ---------------- Waitlist ---------------- */
   const wl = $('#waitlistForm');

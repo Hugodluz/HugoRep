@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=29">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -56,8 +56,8 @@
           <span class="kr">menti forti.</span>
         </h1>
         <div class="hero__ctas">
-          <a href="#join" class="btn btn--light">Entrar na lista de espera</a>
-          <a href="#movement" class="btn btn--ghost">Ver o Drop 01</a>
+          <a href="#movement" class="btn btn--light">Fazer pré-encomenda</a>
+          <a href="#preencomenda" class="btn btn--ghost">Como funciona</a>
         </div>
       </div>
       <div class="hero__chain">
@@ -105,6 +105,23 @@
             <a class="sl-photo" href="media.html#sl-hike"><img src="assets/sportlife-hike.jpg" alt="Com a t-shirt Kurent Sport Life, a olhar a serra durante uma caminhada" loading="lazy"></a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- ============ COMO FUNCIONA A PRÉ-ENCOMENDA ============ -->
+    <section class="block block--preorder" id="preencomenda" aria-labelledby="preorder-title">
+      <div class="container">
+        <header class="block__head">
+          <p class="block__label elo">Pré-encomenda · Praia, Santiago</p>
+          <h2 class="block__title" id="preorder-title">Reserva antes de ser produzida.</h2>
+          <p class="block__intro">Produzimos só o que for reservado. Assim cada peça tem dono e nada fica parado.</p>
+        </header>
+        <ol class="po-steps">
+          <li><span class="po-steps__n">1</span><h3>Escolhe</h3><p>Escolhe a peça e o tamanho e junta à tua pré-encomenda.</p></li>
+          <li><span class="po-steps__n">2</span><h3>Envia o pedido</h3><p>Deixa o nome, o WhatsApp e a zona na Praia. Ainda não pagas nada.</p></li>
+          <li><span class="po-steps__n">3</span><h3>Confirma com o sinal</h3><p>Pagas <span data-deposit-pct></span>% em até <span data-deposit-hours></span> horas. Sem sinal, a reserva é cancelada.</p></li>
+          <li><span class="po-steps__n">4</span><h3>Recebe</h3><p>Quando estiver pronta, entregamos na Praia e pagas o resto.</p></li>
+        </ol>
       </div>
     </section>
 
@@ -352,66 +369,59 @@
   <!-- ============ CARRINHO ============ -->
   <aside class="drawer" id="cartDrawer" aria-labelledby="cartTitle" aria-hidden="true">
     <div class="drawer__head">
-      <h3 id="cartTitle">O teu carrinho</h3>
+      <h3 id="cartTitle">A tua pré-encomenda</h3>
       <button class="drawer__close" data-close aria-label="Fechar carrinho">×</button>
     </div>
     <div class="drawer__body" id="cartItems"></div>
     <div class="drawer__foot" id="cartFoot">
       <div class="totals">
-        <div><span>Subtotal</span><span id="cartSubtotal">0,00 €</span></div>
-        <div><span>Envio</span><span id="cartShipping">—</span></div>
-        <div class="totals__grand"><span>Total</span><span id="cartTotal">0,00 €</span></div>
+        <div><span>Total</span><span id="cartSubtotal">—</span></div>
+        <div class="totals__grand"><span>Sinal a pagar depois (<span data-deposit-pct></span>%)</span><span id="cartTotal">—</span></div>
       </div>
-      <p class="drawer__note" id="shipNote"></p>
-      <button class="btn btn--light btn--block" id="checkoutBtn">Finalizar compra</button>
+      <p class="drawer__note" id="shipNote">Venda e entrega só na Praia, Santiago. Ainda não pagas nada aqui.</p>
+      <button class="btn btn--light btn--block" id="checkoutBtn">Fazer pré-encomenda</button>
     </div>
   </aside>
 
-  <!-- ============ CHECKOUT (modo de teste) ============ -->
+  <!-- ============ PRÉ-ENCOMENDA ============ -->
   <div class="modal modal--checkout" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
     <button class="modal__close" data-close aria-label="Fechar">×</button>
     <div class="co">
       <div class="co__main">
-        <h3 id="coTitle">Finalizar compra</h3>
-        <ol class="co__steps" id="coSteps">
-          <li class="is-active">Dados</li><li>Pagamento</li><li>Feito</li>
-        </ol>
+        <h3 id="coTitle">Pré-encomenda</h3>
+        <p class="co__lede">Reserva a tua peça antes de ser produzida. Ainda não pagas nada aqui: confirmamos contigo por WhatsApp e a reserva fica garantida com o sinal.</p>
 
         <form id="coDetails" class="co__form" novalidate>
+          <div class="field"><label for="co-name">Nome e apelido</label><input id="co-name" name="name" required autocomplete="name" maxlength="80"><span class="field__error"></span></div>
           <div class="grid-2">
-            <div class="field"><label for="co-first">Nome</label><input id="co-first" name="first" required autocomplete="given-name"><span class="field__error"></span></div>
-            <div class="field"><label for="co-last">Apelido</label><input id="co-last" name="last" required autocomplete="family-name"><span class="field__error"></span></div>
+            <div class="field"><label for="co-phone">Telemóvel / WhatsApp</label><input id="co-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="+238 9XX XX XX" maxlength="20"><span class="field__error"></span></div>
+            <div class="field"><label for="co-email">Email <span class="optional">(opcional)</span></label><input id="co-email" name="email" type="email" autocomplete="email" maxlength="120"><span class="field__error"></span></div>
           </div>
-          <div class="field"><label for="co-email">Email</label><input id="co-email" name="email" type="email" required autocomplete="email"><span class="field__error"></span></div>
-          <div class="field"><label for="co-address">Morada</label><input id="co-address" name="address" required autocomplete="street-address"><span class="field__error"></span></div>
-          <div class="grid-3">
-            <div class="field"><label for="co-city">Cidade</label><input id="co-city" name="city" required autocomplete="address-level2"><span class="field__error"></span></div>
-            <div class="field"><label for="co-zip">Código postal</label><input id="co-zip" name="zip" required autocomplete="postal-code"><span class="field__error"></span></div>
-            <div class="field"><label for="co-country">País</label>
-              <input id="co-country" name="country" required autocomplete="country-name"><span class="field__error"></span>
-            </div>
-          </div>
-          <button type="submit" class="btn btn--light btn--block">Continuar para pagamento</button>
-        </form>
-
-        <form id="coPayment" class="co__form" novalidate hidden>
-          <div class="test-banner">Modo de teste. Usa o cartão <code>4242 4242 4242 4242</code>, qualquer data futura e qualquer CVC. Nada é cobrado.</div>
-          <div class="field"><label for="co-card">Número do cartão</label><input id="co-card" name="card" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" required><span class="field__error"></span></div>
-          <div class="grid-2">
-            <div class="field"><label for="co-exp">Validade</label><input id="co-exp" name="exp" placeholder="MM / AA" autocomplete="off" required><span class="field__error"></span></div>
-            <div class="field"><label for="co-cvc">CVC</label><input id="co-cvc" name="cvc" inputmode="numeric" placeholder="123" autocomplete="off" required><span class="field__error"></span></div>
-          </div>
-          <div class="co__btns">
-            <button type="button" class="btn btn--ghost" id="coBack">Voltar</button>
-            <button type="submit" class="btn btn--light" id="coPay">Pagar</button>
-          </div>
+          <div class="field"><label for="co-zone">Zona / bairro na Praia</label><input id="co-zone" name="zone" required maxlength="80" placeholder="Ex.: Achada Santo António, Palmarejo, Plateau"><span class="field__error"></span></div>
+          <fieldset class="field field--choice">
+            <legend>Como queres receber</legend>
+            <div class="choices" id="coDelivery"></div>
+            <span class="field__error"></span>
+          </fieldset>
+          <div class="field"><label for="co-notes">Notas <span class="optional">(opcional)</span></label><textarea id="co-notes" name="notes" rows="2" maxlength="300"></textarea></div>
+          <div class="terms" id="coTerms"></div>
+          <label class="check"><input type="checkbox" id="co-accept" name="accept" required> <span>Li e aceito as condições da pré-encomenda.</span></label>
+          <span class="field__error" id="co-accept-error"></span>
+          <div class="co__error" id="coError" hidden></div>
+          <button type="submit" class="btn btn--light btn--block" id="coSubmit">Enviar pré-encomenda</button>
         </form>
 
         <div id="coDone" class="co__done" hidden>
           <img class="co__done-mono" src="assets/krt-monogram-black.png" alt="" aria-hidden="true" width="163" height="282">
-          <h4>Encomenda confirmada</h4>
-          <p>Obrigado, <span data-co-name></span>. A tua encomenda <strong data-co-order></strong> está registada.</p>
-          <p class="muted">A confirmação seria enviada para <span data-co-email></span>. Esta loja é uma pré-visualização: nenhum pagamento foi feito e nada será enviado.</p>
+          <h4>Pré-encomenda registada</h4>
+          <p>Obrigado, <span data-co-name></span>. O teu pedido <strong data-co-order></strong> está registado.</p>
+          <ol class="co__next">
+            <li>Vamos contactar-te por WhatsApp para <span data-co-phone></span>.</li>
+            <li>Pagas o sinal de <strong data-co-deposit></strong> em até <span data-co-hours></span> horas para confirmar a reserva.</li>
+            <li>Quando as peças estiverem prontas, combinamos a entrega na Praia e pagas o resto.</li>
+          </ol>
+          <p class="muted">Guarda o número do pedido. Se não pagares o sinal no prazo, a reserva é cancelada.</p>
+          <a class="btn btn--ghost" id="coWhats" href="#" target="_blank" rel="noopener" hidden>Falar connosco no WhatsApp</a>
           <button class="btn btn--light" data-close>Continuar a ver</button>
         </div>
       </div>
@@ -421,10 +431,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=18"></script>
-  <script src="app.js?v=16"></script>
+  <script src="data.js?v=19"></script>
+  <script src="app.js?v=17"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>
-
-</body></html>

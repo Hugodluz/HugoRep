@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kurent Pré-encomendas</title>
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #EDEBE6; --card: #fff; --ink: #0D0D0D; --mute: #5E5C57; --line: #D9D6CF; --ok: #1F3A2E; --warn: #8a5a00; --bad: #9b2018; --sun: #FFC94D; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+    header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    header.top img { height: 30px; width: auto; display: block; }
+    h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 800; letter-spacing: -.03em; margin: 8px 0 4px; }
+    h2 { font-size: 20px; font-weight: 800; margin: 0 0 12px; letter-spacing: -.01em; }
+    .muted { color: var(--mute); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn { font: inherit; font-weight: 700; font-size: 14px; border: 2px solid var(--ink); background: var(--ink); color: #fff; border-radius: 999px; padding: 9px 16px; cursor: pointer; text-decoration: none; }
+    button.ghost { background: transparent; color: var(--ink); }
+    button:disabled { opacity: .4; cursor: default; }
+    .state { padding: 16px 18px; border-radius: 14px; background: var(--card); margin-bottom: 16px; }
+    .state--bad { background: #fde8e6; color: #5d140e; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    @media (max-width: 760px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi { background: var(--card); border-radius: 16px; padding: 16px; }
+    .kpi b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .kpi span { font-size: 13px; color: var(--mute); }
+    .card { background: var(--card); border-radius: 18px; padding: 18px; margin-bottom: 20px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); font-weight: 700; white-space: nowrap; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .items { margin: 0; padding: 0; list-style: none; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .s-pendente { background: #fff1d6; color: var(--warn); }
+    .s-confirmado { background: #e1efe7; color: var(--ok); }
+    .s-entregue { background: #e6e6e6; color: #333; }
+    .s-cancelado { background: #fde8e6; color: var(--bad); text-decoration: line-through; }
+    select { font: inherit; font-size: 13px; padding: 6px 8px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; }
+    a.wa { color: var(--ink); font-weight: 600; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .filters button { padding: 6px 12px; font-size: 13px; }
+    .filters button[aria-pressed="false"] { background: transparent; color: var(--ink); }
+    .note { font-size: 13px; color: var(--mute); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <img src="assets/kurent-lockup-black.png" alt="Kurent" width="884" height="288">
+        <h1>Pré-encomendas</h1>
+        <p class="muted" id="sub">Página interna da equipa. Só quem pode editar este link vê os pedidos.</p>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="refresh">Atualizar</button>
+        <button id="csv" disabled>Descarregar CSV</button>
+      </div>
+    </header>
+
+    <div class="state" id="state">A carregar pedidos…</div>
+
+    <section id="dash" hidden>
+      <div class="kpis">
+        <div class="kpi"><b id="k-orders">0</b><span>pedidos (sem cancelados)</span></div>
+        <div class="kpi"><b id="k-confirmed">0</b><span>confirmados (sinal pago)</span></div>
+        <div class="kpi"><b id="k-units">0</b><span>peças confirmadas</span></div>
+        <div class="kpi"><b id="k-deposit">0</b><span>sinal recebido</span></div>
+      </div>
+
+      <div class="card">
+        <h2>O que produzir</h2>
+        <p class="note">Por peça e tamanho. "Confirmadas" são as que têm o sinal pago: é por estas que se produz. "Pendentes" ainda podem desistir.</p>
+        <table>
+          <thead><tr><th>Peça</th><th>Tamanho</th><th class="num">Confirmadas</th><th class="num">Pendentes</th><th class="num">Total pedido</th></tr></thead>
+          <tbody id="prod"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Pedidos</h2>
+        <div class="filters" id="filters"></div>
+        <table>
+          <thead><tr><th>Pedido</th><th>Data</th><th>Cliente</th><th>Peças</th><th class="num">Total</th><th class="num">Sinal</th><th>Estado</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="data.js?v=19"></script>
+  <script>
+  (function () {
+    'use strict';
+    const CFG = window.KURENT_CONFIG || {};
+    const STATUSES = [['pendente', 'Pendente'], ['confirmado', 'Confirmado (sinal pago)'], ['entregue', 'Entregue'], ['cancelado', 'Cancelado']];
+    const $ = (s) => document.querySelector(s);
+    const esc = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const money = (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' CVE';
+    const digits = (v) => String(v || '').replace(/\D/g, '');
+    const fmtDate = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('pt-PT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); };
+
+    let db = null, rows = [], filter = 'todos', loading = false;
+
+    function setState(msg, bad) {
+      const el = $('#state');
+      if (!msg) { el.hidden = true; return; }
+      el.hidden = false; el.className = 'state' + (bad ? ' state--bad' : ''); el.textContent = msg;
+    }
+
+    function flatten(docs) {
+      const out = [];
+      docs.forEach((d) => {
+        const body = d.data() || {};
+        (Array.isArray(body.orders) ? body.orders : []).forEach((o, idx) => {
+          if (o && typeof o === 'object') out.push({ docId: d.id, idx, o });
+        });
+      });
+      out.sort((a, b) => String(b.o.createdAt || '').localeCompare(String(a.o.createdAt || '')));
+      return out;
+    }
+
+    function render() {
+      const live = rows.filter((r) => r.o.status !== 'cancelado');
+      const conf = rows.filter((r) => r.o.status === 'confirmado' || r.o.status === 'entregue');
+      $('#k-orders').textContent = live.length;
+      $('#k-confirmed').textContent = conf.length;
+      $('#k-units').textContent = conf.reduce((s, r) => s + (r.o.items || []).reduce((a, i) => a + (Number(i.qty) || 0), 0), 0);
+      $('#k-deposit').textContent = money(conf.reduce((s, r) => s + (Number(r.o.deposit) || 0), 0));
+
+      // production table
+      const map = new Map();
+      live.forEach((r) => (r.o.items || []).forEach((i) => {
+        const key = (i.name || i.productId) + '||' + (i.size || '—');
+        const m = map.get(key) || { name: i.name || i.productId, size: i.size || '—', conf: 0, pend: 0 };
+        const q = Number(i.qty) || 0;
+        if (r.o.status === 'confirmado' || r.o.status === 'entregue') m.conf += q; else m.pend += q;
+        map.set(key, m);
+      }));
+      const order = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
+      const prod = Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name) || order.indexOf(a.size) - order.indexOf(b.size));
+      $('#prod').innerHTML = prod.length ? prod.map((m) => `<tr><td>${esc(m.name)}</td><td>${esc(m.size)}</td><td class="num"><b>${m.conf}</b></td><td class="num">${m.pend}</td><td class="num">${m.conf + m.pend}</td></tr>`).join('')
+        : '<tr><td colspan="5" class="muted">Ainda não há pedidos.</td></tr>';
+
+      // filters
+      const counts = { todos: rows.length };
+      STATUSES.forEach(([k]) => { counts[k] = rows.filter((r) => (r.o.status || 'pendente') === k).length; });
+      $('#filters').innerHTML = [['todos', 'Todos']].concat(STATUSES).map(([k, l]) => `<button data-f="${k}" aria-pressed="${filter === k}">${esc(l.replace(' (sinal pago)', ''))} · ${counts[k] || 0}</button>`).join('');
+      document.querySelectorAll('#filters button').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; render(); }));
+
+      // orders
+      const shown = rows.filter((r) => filter === 'todos' || (r.o.status || 'pendente') === filter);
+      $('#rows').innerHTML = shown.length ? shown.map((r, k) => {
+        const o = r.o, c = o.customer || {};
+        const ph = digits(c.phone);
+        const deliv = ((CFG.preorder && CFG.preorder.delivery) || []).find((d) => d.id === c.delivery);
+        const st = o.status || 'pendente';
+        return `<tr>
+          <td><b>${esc(o.id)}</b></td>
+          <td>${esc(fmtDate(o.createdAt))}</td>
+          <td><b>${esc(c.name)}</b><br>${ph ? `<a class="wa" href="https://wa.me/${ph}" target="_blank" rel="noopener">+${esc(ph)}</a>` : ''}${c.email ? '<br>' + esc(c.email) : ''}<br><span class="muted">${esc(c.zone)}${deliv ? ' · ' + esc(deliv.label) : ''}</span>${c.notes ? '<br><span class="muted">“' + esc(c.notes) + '”</span>' : ''}</td>
+          <td><ul class="items">${(o.items || []).map((i) => `<li>${esc(i.qty)} × ${esc(i.name)} ${esc(i.size || '')}</li>`).join('')}</ul></td>
+          <td class="num">${money(o.total)}</td>
+          <td class="num">${money(o.deposit)}</td>
+          <td><span class="pill s-${esc(st)}">${esc((STATUSES.find((s) => s[0] === st) || [st, st])[1].replace(' (sinal pago)', ''))}</span><br>
+            <select data-row="${rows.indexOf(r)}" aria-label="Mudar estado de ${esc(o.id)}">${STATUSES.map(([kk, l]) => `<option value="${kk}" ${kk === st ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7" class="muted">Sem pedidos neste filtro.</td></tr>';
+      document.querySelectorAll('#rows select').forEach((s) => s.addEventListener('change', () => changeStatus(+s.dataset.row, s.value, s)));
+      $('#csv').disabled = !rows.length;
+    }
+
+    async function load() {
+      if (loading) return;
+      loading = true;
+      setState('A carregar pedidos…');
+      const timer = setTimeout(() => setState('Os pedidos ainda não chegaram. Verifica a ligação e carrega em Atualizar.', true), 10000);
+      try {
+        if (!db) {
+          db = (window.claude && window.claude.use) ? await window.claude.use('db') : null;
+          if (!db) { clearTimeout(timer); setState('Esta página só funciona aberta no link do Claude, com sessão iniciada e permissão de edição.', true); return; }
+        }
+        const snap = await db.collection('preorders').get();
+        clearTimeout(timer);
+        rows = flatten(snap.docs || []);
+        $('#dash').hidden = false;
+        setState(rows.length ? '' : 'Ainda não há pré-encomendas.');
+        render();
+      } catch (e) {
+        clearTimeout(timer);
+        const code = e && e.code;
+        setState(code === 'permission_denied' || code === 'not_granted' ? 'Não tens permissão para ver os pedidos. Só quem pode editar este link os vê.' : 'Não foi possível carregar os pedidos. Carrega em Atualizar.', true);
+      } finally { loading = false; }
+    }
+
+    async function changeStatus(rowIdx, status, select) {
+      const r = rows[rowIdx];
+      if (!r || !db) return;
+      select.disabled = true;
+      try {
+        const ref = db.doc('preorders/' + r.docId);
+        const snap = await ref.get();
+        const body = snap.exists ? JSON.parse(JSON.stringify(snap.data())) : null;
+        if (!body || !Array.isArray(body.orders)) throw new Error('missing');
+        const o = body.orders.find((x) => x && x.id === r.o.id);
+        if (!o) throw new Error('missing');
+        o.status = status; o.statusAt = new Date().toISOString();
+        await ref.set(body);
+        r.o = o;
+        render();
+      } catch (e) {
+        select.disabled = false;
+        alert('Não foi possível mudar o estado. Atualiza a página e tenta outra vez.');
+      }
+    }
+
+    function toCsv() {
+      const head = ['pedido', 'data', 'estado', 'nome', 'telefone', 'email', 'zona', 'entrega', 'notas', 'peca', 'tamanho', 'cor', 'quantidade', 'preco_unit', 'total_pedido', 'sinal'];
+      const lines = [head];
+      rows.forEach((r) => { const o = r.o, c = o.customer || {}; (o.items || []).forEach((i) => lines.push([o.id, o.createdAt, o.status || 'pendente', c.name, digits(c.phone), c.email, c.zone, c.delivery, c.notes, i.name, i.size, i.color, i.qty, i.unitPrice, o.total, o.deposit])); });
+      return lines.map((l) => l.map((v) => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; }).join(';')).join('\r\n');
+    }
+
+    $('#csv').addEventListener('click', async () => {
+      const data = '﻿' + toCsv();
+      const name = 'kurent-pre-encomendas-' + new Date().toISOString().slice(0, 10) + '.csv';
+      const dl = (window.claude && window.claude.use) ? await window.claude.use('downloads').catch(() => null) : null;
+      if (dl) { try { await dl.save({ filename: name, data: new Blob([data], { type: 'text/csv' }) }); } catch (e) { /* viewer declined */ } return; }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'text/csv' })); a.download = name; a.click();
+    });
+    $('#refresh').addEventListener('click', load);
+    load();
+  })();
+  </script>
+</body>
+</html>
