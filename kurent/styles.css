@@ -1034,7 +1034,8 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 .badge--preorder, .badge--soon { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 10px; border-radius: 999px; font: 700 11px/1 var(--f-sans); letter-spacing: .02em; text-transform: none; }
 .badge--preorder { background: var(--ink-k); color: var(--mag); }
 .badge--soon { background: #fff; color: var(--ink-k); border: 1.5px solid var(--ink-k); }
-.product-card--soon .product-card__media img.photo { opacity: .7; }
+.product-card--soon .product-card__media img.photo:not(.photo--alt) { opacity: .7; }
+@media (hover: hover) { .product-card--soon:hover .product-card__media.has-alt img.photo:not(.photo--alt) { opacity: 0; } }
 #pmAdd:disabled { opacity: .45; cursor: not-allowed; }
 
 .co__lede { color: var(--graph); font-size: 15px; margin: -4px 0 20px; }
@@ -1054,3 +1055,5 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 .co__error a { font-weight: 700; }
 .co__next { text-align: left; max-width: 420px; margin: 16px auto; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
 #coDone .btn { margin: 6px 4px 0; }
+
+@media (max-width: 599px) { .badge--soon, .badge--preorder { font-size: 10px; white-space: nowrap; padding: 5px 8px; top: 8px; left: 8px; } }

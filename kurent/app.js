@@ -227,7 +227,7 @@
 
 
   function renderCart() {
-    cart = cart.filter((l) => byId(l.id)); // drop products removed from data.js
+    cart = cart.filter((l) => { const p = byId(l.id); return p && canPreorder(p) && p.price != null; }); // drop removed / not-available products
     const t = totals();
     const count = $('#cartCount');
     count.textContent = t.count;
@@ -424,7 +424,7 @@
     if (!cart.length) return;
 
     const t = totals();
-    const sameCart = pending && JSON.stringify(pending.items.map((x) => [x.productId, x.size, x.qty])) === JSON.stringify(cart.map((l) => [l.id, l.size, l.qty]));
+    const sameCart = pending && JSON.stringify(pending.items.map((x) => [x.productId, x.size, x.qty, x.unitPrice])) === JSON.stringify(cart.map((l) => [l.id, l.size, l.qty, byId(l.id).price]));
     const order = (sameCart && pending.customer.phone === c.phone) ? pending : {
       id: newOrderId(),
       createdAt: new Date().toISOString(),
@@ -496,19 +496,28 @@
     if (!list.some((x) => x.email === entry.email)) list.push(entry);
     store.set('kurent_waitlist', list);
 
-    if (CFG.waitlistEndpoint) {
-      try {
+    try {
+      if (CFG.waitlistEndpoint) {
         const res = await fetch(CFG.waitlistEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(entry)
         });
         if (!res.ok) throw new Error(res.status);
-      } catch (err) {
-        btn.disabled = false; btn.textContent = 'Entrar na lista de espera';
-        toast('Algo correu mal. Tenta outra vez.');
-        return;
+      } else {
+        // link do Claude: guarda na base de dados do artifact (uma inscrição por pessoa)
+        const db = await getDb(), user = await getUser();
+        const uid = user && await user.id();
+        if (db && uid) {
+          await db.doc('waitlist/' + uid).set(entry);
+          const chk = await db.doc('waitlist/' + uid).get();
+          if (!chk.exists) throw new Error('not_confirmed');
+        }
       }
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Entrar na lista de espera';
+      toast('Não foi possível registar a inscrição. Tenta outra vez.');
+      return;
     }
 
     $('[data-name]', $('#waitlistSuccess')).textContent = entry.firstName;
