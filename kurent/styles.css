@@ -1034,7 +1034,7 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 .badge--preorder, .badge--soon { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 6px 10px; border-radius: 999px; font: 700 11px/1 var(--f-sans); letter-spacing: .02em; text-transform: none; }
 .badge--preorder { background: var(--ink-k); color: var(--mag); }
 .badge--soon { background: #fff; color: var(--ink-k); border: 1.5px solid var(--ink-k); }
-.product-card--soon .product-card__media img.photo { opacity: .55; filter: grayscale(1); }
+.product-card--soon .product-card__media img.photo { opacity: .7; }
 #pmAdd:disabled { opacity: .45; cursor: not-allowed; }
 
 .co__lede { color: var(--graph); font-size: 15px; margin: -4px 0 20px; }

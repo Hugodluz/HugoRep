@@ -75,13 +75,13 @@
             <span class="product-card__media${imgs.length > 1 ? ' has-alt' : ''}" data-art>
               ${productArt(p, ci)}
               ${imgs.length > 1 ? `<img class="photo photo--alt" src="${imgs[1]}" alt="" aria-hidden="true" loading="lazy">` : ''}
-              ${canPreorder(p) ? '<span class="badge--preorder">Pré-encomenda</span>' : '<span class="badge--soon">Em breve</span>'}
+              ${canPreorder(p) ? '<span class="badge--preorder">Pré-encomenda</span>' : '<span class="badge--soon">Pré-encomenda em breve</span>'}
               ${imgs.length > 1 ? `<span class="product-card__views" aria-hidden="true">${(p.imageLabels || []).join(' / ') || imgs.length + ' vistas'}</span>` : ''}
             </span>
             <span class="product-card__text">
               ${p.brand ? brandImg(p.brand, grid.dataset.tone === 'white' ? 'white' : 'black', 'product-card__brand') : ''}
               <span class="product-card__name">${p.name}</span>
-              <span class="product-card__price">${money(p.price)}</span>
+              <span class="product-card__price">${p.price != null ? money(p.price) : (canPreorder(p) ? '' : 'Pré-encomenda em breve')}</span>
             </span>
           </button>
         </article>`;
@@ -146,7 +146,7 @@
     modal.dataset.pillar = p.pillar;
     $('#pmPillar').innerHTML = p.brand ? brandImg(p.brand, 'black', 'pm__brand') : (PILLAR_LABEL[p.pillar] + (p.category === 'art' ? ' · Galeria' : ''));
     $('#pmTitle').textContent = p.name;
-    $('#pmPrice').innerHTML = money(p.price) + (p.limited ? ` <span class="badge badge--limited">${p.edition === 1 ? 'Peça única' : 'Edição limitada'}</span>` : '');
+    $('#pmPrice').innerHTML = (p.price != null ? money(p.price) : '') + (p.limited ? ` <span class="badge badge--limited">${p.edition === 1 ? 'Peça única' : 'Edição limitada'}</span>` : '');
     $('#pmDesc').textContent = p.description;
     const meaning = $('#pmMeaning');
     if (p.meaning) { meaning.hidden = false; meaning.innerHTML = `<span>Significado</span><p>${p.meaning}</p>`; } else meaning.hidden = true;
@@ -160,7 +160,7 @@
     }
     $('#pmStock').textContent = p.limited
       ? (p.edition === 1 ? 'Peça única. Quando sair, não volta.' : `Edição limitada de ${p.edition} peças. Não volta a ser feita.`)
-      : (canPreorder(p) ? `Pré-encomenda: reservas agora, pagas ${PO.depositPct}% de sinal depois de confirmarmos contigo. Entrega na Praia.` : 'Em exposição: esta peça ainda não está disponível para pré-encomenda.');
+      : (canPreorder(p) ? `Pré-encomenda: reservas agora, pagas ${PO.depositPct}% de sinal depois de confirmarmos contigo. Entrega na Praia.` : 'Disponível brevemente para pré-encomenda.');
     renderPmOptions();
     showLayer(modal);
   }
@@ -183,7 +183,7 @@
     $$('#pmSizes [data-s]').forEach((b) => b.addEventListener('click', () => { pm.size = b.dataset.s; renderPmOptions(); }));
     const add = $('#pmAdd');
     add.disabled = !canPreorder(p);
-    add.textContent = !canPreorder(p) ? 'Em breve' : (p.sizes.length && !pm.size ? 'Escolhe um tamanho' : 'Adicionar à pré-encomenda');
+    add.textContent = !canPreorder(p) ? 'Pré-encomenda em breve' : (p.sizes.length && !pm.size ? 'Escolhe um tamanho' : 'Adicionar à pré-encomenda');
   }
 
   $('#pmAdd').addEventListener('click', () => {
