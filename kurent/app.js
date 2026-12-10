@@ -578,6 +578,66 @@
     });
   }
 
+  /* ---------------- Sport Life: movement selector ---------------- */
+  function wireSportLife() {
+    const root = $('[data-sl]');
+    if (!root) return;
+    const tabs = $$('.sl-act', root), panels = $$('.sl-panel', root), hot = $('.sl-hotspot', root), view = $('.sl-view', root);
+    const tee = byId('sl-sport-life-tee');
+    const priceEl = $('[data-sl-price]', root);
+    if (priceEl) priceEl.textContent = tee && tee.price != null ? money(tee.price) : '';
+    const DUR = 5200;
+    let cur = -1, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false;
+
+    function placeHot() {
+      const pnl = panels[cur];
+      const img = pnl && $('img', pnl);
+      if (!img || !pnl.dataset.hx || !img.naturalWidth) { hot.hidden = true; return; }
+      const vw = view.clientWidth, vh = view.clientHeight;
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const sc = Math.max(vw / iw, vh / ih);                // object-fit: cover
+      const dw = iw * sc, dh = ih * sc;
+      const ox = (vw - dw) / 2, oy = (vh - dh) / 2;          // object-position: center
+      const x = ox + dw * (+pnl.dataset.hx / 100), y = oy + dh * (+pnl.dataset.hy / 100);
+      hot.style.left = Math.min(vw - 30, Math.max(30, x)) + 'px';
+      hot.style.top = Math.min(vh - 30, Math.max(30, y)) + 'px';
+      hot.classList.toggle('sl-hotspot--left', x > vw * 0.6);
+      hot.hidden = !tee;
+    }
+    function show(i, fromUser) {
+      if (i === cur) return;
+      cur = i;
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.classList.toggle('is-on', k === i); });
+      panels.forEach((pn, k) => pn.classList.toggle('is-on', k === i));
+      root.style.setProperty('--sl-c', getComputedStyle(tabs[i]).getPropertyValue('--c'));
+      const img = $('img', panels[i]);
+      if (img && !img.complete) img.addEventListener('load', placeHot, { once: true });
+      placeHot();
+      if (fromUser) auto = false;
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      root.classList.toggle('is-auto', auto && inView);
+      if (auto && inView) timer = setTimeout(() => show((cur + 1) % panels.length), DUR);
+    }
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => show(k, true));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); const n = (k + 1) % tabs.length; tabs[n].focus(); show(n, true); }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (k - 1 + tabs.length) % tabs.length; tabs[n].focus(); show(n, true); }
+      });
+    });
+    hot.addEventListener('click', () => { if (tee) openProduct(tee.id); });
+    view.addEventListener('mouseenter', () => { clearTimeout(timer); root.classList.remove('is-auto'); });
+    view.addEventListener('mouseleave', schedule);
+    window.addEventListener('resize', placeHot);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((en) => { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+    }
+    show(0);
+  }
+
   /* ---------------- Carousel (stories) ---------------- */
   function wireCarousels() {
     $$('[data-carousel]').forEach((c) => {
@@ -687,6 +747,7 @@
   renderCart();
   wireVideos();
   wireCarousels();
+  wireSportLife();
   startCountdown();
   wireHeader();
   wireReveal();

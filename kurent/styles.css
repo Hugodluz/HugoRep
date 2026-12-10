@@ -1134,3 +1134,86 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 .team-page .tfoot a { color: var(--mag); }
 
 .po-steps p a { color: inherit; font-weight: 700; }
+
+
+/* =========================================================
+   SPORT LIFE v2: seletor de movimentos
+   ========================================================= */
+.block--sportlife { background: var(--sl-cream) !important; transition: background .6s ease; }
+.sl-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.sl-stage { display: grid; gap: 16px; }
+@media (min-width: 900px) { .sl-stage { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; align-items: stretch; } }
+
+.sl-acts { display: flex; flex-direction: column; gap: 4px; }
+.sl-act { position: relative; display: grid; grid-template-columns: 36px 1fr; align-items: baseline; gap: 6px 10px; width: 100%; text-align: left; padding: 14px 6px 16px; border: 0; background: none; color: rgba(13,13,13,.38); cursor: pointer; transition: color .3s ease; }
+.sl-act__n { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.sl-act__name { font-size: clamp(26px, 3vw, 44px); font-weight: 800; letter-spacing: -.035em; line-height: 1; transition: transform .4s var(--ease); }
+.sl-act__bar { grid-column: 1 / -1; position: relative; height: 3px; border-radius: 3px; background: rgba(13,13,13,.08); overflow: hidden; }
+.sl-act__bar i { position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: left; }
+.sl-act:hover { color: rgba(13,13,13,.7); }
+.sl-act.is-on { color: var(--ink-k); }
+.sl-act.is-on .sl-act__name { transform: translateX(8px); }
+.sl-act.is-on .sl-act__bar i { transform: scaleX(1); }
+.is-auto .sl-act.is-on .sl-act__bar i { animation: slbar 5.2s linear forwards; }
+@keyframes slbar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.sl-act:focus-visible { outline: 2px solid var(--ink-k); outline-offset: 2px; border-radius: 8px; }
+@media (max-width: 899px) {
+  .sl-acts { flex-direction: row; overflow-x: auto; gap: 8px; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); }
+  .sl-acts::-webkit-scrollbar { display: none; }
+  .sl-act { flex: none; width: auto; grid-template-columns: auto; padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink-k); }
+  .sl-act__n, .sl-act__bar { display: none; }
+  .sl-act__name { font-size: 15px; font-weight: 700; letter-spacing: 0; }
+  .sl-act.is-on { background: var(--c); }
+  .sl-act.is-on .sl-act__name { transform: none; }
+}
+
+.sl-view { position: relative; overflow: hidden; border-radius: 28px; background: var(--sl-c); aspect-ratio: 4 / 5; transition: background .6s ease; isolation: isolate; }
+@media (min-width: 900px) { .sl-view { aspect-ratio: auto; min-height: 560px; } }
+.sl-panel { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.sl-panel.is-on { opacity: 1; pointer-events: auto; }
+.sl-panel img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 6s var(--ease); }
+.sl-panel.is-on img { transform: scale(1); }
+.sl-panel figcaption { position: absolute; left: 18px; bottom: 18px; right: 18px; display: inline-grid; gap: 2px; justify-self: start; max-width: 340px; padding: 12px 16px; border-radius: 18px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); color: var(--ink-k); transform: translateY(12px); opacity: 0; transition: transform .6s var(--ease) .15s, opacity .6s ease .15s; }
+.sl-panel.is-on figcaption { transform: none; opacity: 1; }
+.sl-panel figcaption b { font-size: 16px; }
+.sl-panel figcaption span { font-size: 14px; color: #4d4a42; }
+.sl-soon { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 8px; background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.55), transparent 55%), var(--c); }
+.sl-soon__word { font-size: clamp(54px, 10vw, 120px); font-weight: 900; letter-spacing: -.05em; color: var(--ink-k); line-height: .9; }
+.sl-soon__note { justify-self: center; padding: 6px 12px; border: 2px solid var(--ink-k); border-radius: 999px; font-size: 13px; font-weight: 700; }
+
+.sl-hotspot { position: absolute; z-index: 3; width: 0; height: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.sl-hotspot[hidden] { display: none; }
+.sl-hotspot__dot { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 6px 18px rgba(0,0,0,.25); }
+.sl-hotspot__dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid #fff; animation: slping 1.8s ease-out infinite; }
+@keyframes slping { from { transform: scale(.8); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+.sl-hotspot__card { position: absolute; left: 24px; top: -30px; display: grid; gap: 2px; min-width: 190px; padding: 10px 14px; border-radius: 14px; background: #fff; color: var(--ink-k); text-align: left; box-shadow: 0 12px 30px rgba(0,0,0,.18); opacity: 0; transform: translateX(-6px); transition: opacity .25s ease, transform .25s ease; pointer-events: none; white-space: nowrap; }
+.sl-hotspot--left .sl-hotspot__card { left: auto; right: 24px; transform: translateX(6px); }
+.sl-hotspot__card img { height: 12px; width: auto; margin-bottom: 4px; }
+.sl-hotspot__card b { font-size: 14px; }
+.sl-hotspot__card span { font-size: 13px; color: #4d4a42; }
+.sl-hotspot:hover .sl-hotspot__card, .sl-hotspot:focus-visible .sl-hotspot__card { opacity: 1; transform: none; }
+@media (hover: none) { .sl-hotspot__card { display: none; } }
+.sl-hotspot:focus-visible .sl-hotspot__dot { outline: 3px solid var(--ink-k); outline-offset: 4px; }
+
+.sl-shop { display: grid; gap: 16px; margin-top: clamp(28px, 4vw, 48px); align-items: center; }
+@media (min-width: 900px) { .sl-shop { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 28px; } }
+.sl-shop__k { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: #4d4a42; }
+.sl-shop__t { margin: 0; font-size: clamp(22px, 2.4vw, 32px); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+.sl-shop .sl-products { grid-template-columns: minmax(0, 1fr) !important; max-width: 420px; }
+@media (min-width: 900px) { .sl-shop .sl-products { max-width: 360px; } }
+@media (prefers-reduced-motion: reduce) { .sl-hotspot__dot::after { animation: none; } .sl-panel img { transition: none; transform: none; } }
+.sl-hotspot { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; }
+.sl-hotspot__dot { left: 8px; top: 8px; }
+.sl-hotspot__card { left: 46px; top: -8px; }
+.sl-hotspot--left .sl-hotspot__card { right: 46px; }
+
+/* Sport Life shop row: compact horizontal card */
+.sl-shop { padding: 18px; border-radius: 28px; background: #fff; }
+@media (min-width: 900px) { .sl-shop { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); padding: 22px 28px; } }
+.sl-shop .sl-products { max-width: none !important; }
+.sl-shop .product-card__hit { flex-direction: row; align-items: center; gap: 18px; }
+.sl-shop .product-card__media { flex: none; width: clamp(110px, 16vw, 150px); aspect-ratio: 1; box-shadow: none !important; background: var(--sl-cream) !important; border-radius: 18px; }
+.sl-shop .product-card__media .badge--preorder { display: none; }
+.sl-shop .product-card__text { padding: 0; }
+.sl-shop .product-card__name { font-size: 18px; }
+.sl-shop .product-card__text::after { content: 'Fazer pré-encomenda →'; margin-top: 8px; justify-self: start; padding: 8px 14px; border-radius: 999px; background: var(--ink-k); color: #fff; font-size: 13px; font-weight: 700; }

@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=36">
+  <link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -88,21 +88,55 @@
     <!-- ============ SPORT LIFE ============ -->
     <section class="block block--sportlife" id="sportlife" aria-labelledby="sportlife-title">
       <div class="container">
-        <header class="block__head">
+        <header class="block__head sl-head">
           <p class="block__label block__label--mark"><img src="assets/krt-logo-black.png" alt="Sport Life" width="471" height="95"></p>
           <h2 class="block__title" id="sportlife-title">Vida e movimento.</h2>
-          <p class="block__intro">A linha do dia a dia, para todas as pessoas. Corrida, natação, hiking, caminhadas longas: tudo o que é vida e movimento. É a parte da Kurent que traz luz.</p>
-          <ul class="sl-tags" aria-label="Atividades">
-            <li>Corrida</li><li>Natação</li><li>Hiking</li><li>Caminhada longa</li>
-          </ul>
+          <p class="block__intro">A linha do dia a dia, para todas as pessoas. Escolhe o teu movimento.</p>
         </header>
-        <div class="sl-layout">
-          <div class="tile-grid sl-products products" data-pillar="sportlife"></div>
-          <div class="sl-mosaic">
-            <a class="sl-photo sl-photo--tall" href="media.html#sl-park"><img src="assets/sportlife-park-calisthenics.jpg" alt="De costas, com a t-shirt Kurent Sport Life, num parque de calistenia ao sol" loading="lazy"></a>
-            <a class="sl-photo" href="media.html#sl-field"><img src="assets/sportlife-field.jpg" alt="De costas, com a t-shirt Kurent Sport Life, num campo sob céu azul" loading="lazy"></a>
-            <a class="sl-photo" href="media.html#sl-hike"><img src="assets/sportlife-hike.jpg" alt="Com a t-shirt Kurent Sport Life, a olhar a serra durante uma caminhada" loading="lazy"></a>
+
+        <div class="sl-stage" data-sl style="--sl-c:#FFC94D">
+          <div class="sl-acts" role="tablist" aria-label="Movimentos Sport Life">
+            <button class="sl-act" role="tab" data-i="0" style="--c:#A6DB7F"><span class="sl-act__n">01</span><span class="sl-act__name">Hiking</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="1" style="--c:#FFC94D"><span class="sl-act__n">02</span><span class="sl-act__name">Caminhada longa</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="2" style="--c:#8ED1F2"><span class="sl-act__n">03</span><span class="sl-act__name">Treino ao ar livre</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="3" style="--c:#FF9A76"><span class="sl-act__n">04</span><span class="sl-act__name">Corrida</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="4" style="--c:#7FC8F8"><span class="sl-act__n">05</span><span class="sl-act__name">Natação</span><span class="sl-act__bar"><i></i></span></button>
           </div>
+
+          <div class="sl-view" aria-live="polite">
+            <figure class="sl-panel" data-panel="0" data-hx="40" data-hy="72">
+              <img src="assets/sportlife-hike.jpg" alt="Com a t-shirt Kurent Sport Life, a olhar a serra durante uma caminhada" width="1600" height="900">
+              <figcaption><b>Hiking</b><span>Subir a serra, ver tudo de cima.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="1" data-hx="50" data-hy="62">
+              <img src="assets/sportlife-field.jpg" alt="De costas, com a t-shirt Kurent Sport Life, num campo sob céu azul" width="1600" height="902" loading="lazy">
+              <figcaption><b>Caminhada longa</b><span>Quilómetros sem pressa, só céu e chão.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="2" data-hx="55" data-hy="66">
+              <img src="assets/sportlife-park-calisthenics.jpg" alt="De costas, com a t-shirt Kurent Sport Life, num parque de calistenia ao sol" width="1200" height="1600" loading="lazy">
+              <figcaption><b>Treino ao ar livre</b><span>Barras ao sol, com quem treina contigo.</span></figcaption>
+            </figure>
+            <figure class="sl-panel sl-panel--soon" data-panel="3" style="--c:#FF9A76">
+              <div class="sl-soon"><span class="sl-soon__word">Corrida</span><span class="sl-soon__note">Imagens em breve</span></div>
+              <figcaption><b>Corrida</b><span>Do primeiro quilómetro à meia maratona.</span></figcaption>
+            </figure>
+            <figure class="sl-panel sl-panel--soon" data-panel="4" style="--c:#7FC8F8">
+              <div class="sl-soon"><span class="sl-soon__word">Natação</span><span class="sl-soon__note">Imagens em breve</span></div>
+              <figcaption><b>Natação</b><span>Do treino para a água.</span></figcaption>
+            </figure>
+            <button class="sl-hotspot" type="button" aria-label="Ver a T-shirt Kurent Sport Life" hidden>
+              <span class="sl-hotspot__dot"></span>
+              <span class="sl-hotspot__card"><img src="assets/krt-logo-black.png" alt="" width="471" height="95"><b>T-shirt Kurent Sport Life</b><span data-sl-price></span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sl-shop">
+          <div class="sl-shop__text">
+            <p class="sl-shop__k">A peça da linha</p>
+            <p class="sl-shop__t">Usada em todos estes movimentos.</p>
+          </div>
+          <div class="tile-grid sl-products products" data-pillar="sportlife"></div>
         </div>
       </div>
     </section>
@@ -451,7 +485,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=23"></script>
-  <script src="app.js?v=22"></script>
+  <script src="app.js?v=23"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>
