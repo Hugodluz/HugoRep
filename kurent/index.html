@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=32">
+  <link rel="stylesheet" href="styles.css?v=33">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -206,13 +206,45 @@
     </section>
 
     <!-- ============ EVENTOS (conteúdo a definir) ============ -->
-    <section class="block" id="eventos" aria-labelledby="eventos-title">
+    <section class="block block--events" id="eventos" aria-labelledby="eventos-title">
       <div class="container">
         <header class="block__head">
-          <p class="block__label elo">Eventos</p>
-          <h2 class="block__title" id="eventos-title">Eventos</h2>
-          <p class="block__intro">Em breve.</p>
+          <p class="block__label elo">Eventos · Em preparação</p>
+          <h2 class="block__title" id="eventos-title">Os primeiros eventos Kurent estão a nascer.</h2>
+          <p class="block__intro">Estamos a preparar dois eventos para juntar a comunidade. Ainda estão em fase de projeto: datas, local e inscrições serão anunciados primeiro a quem estiver na lista.</p>
         </header>
+        <div class="events">
+          <article class="event event--street">
+            <div class="event__top">
+              <img class="event__mark" src="assets/krt-monogram-white.png" alt="" width="163" height="282">
+              <span class="event__status"><i></i>Em preparação</span>
+            </div>
+            <p class="event__kicker">Competição · Streetlifting</p>
+            <h3 class="event__title">Streetlifting &amp; Calistenia</h3>
+            <p class="event__text">Um dia de força na barra: elevações e fundos com carga, muscle-ups e desafios de calistenia, com atletas e público.</p>
+            <ol class="event__steps" aria-label="Estado do evento">
+              <li class="is-done">Ideia</li><li class="is-now">Planeamento</li><li>Data e local</li><li>Inscrições</li>
+            </ol>
+            <p class="event__meta">Data e local a anunciar</p>
+          </article>
+          <article class="event event--run">
+            <div class="event__top">
+              <img class="event__mark event__mark--ovals" src="assets/krt-logo-black.png" alt="" width="471" height="95">
+              <span class="event__status"><i></i>Em preparação</span>
+            </div>
+            <p class="event__kicker">Corrida · Sport Life</p>
+            <h3 class="event__title">Meia maratona</h3>
+            <p class="event__text">21 km para quem corre e para quem quer correr pela primeira vez. Vida e movimento, juntos, na rua.</p>
+            <ol class="event__steps" aria-label="Estado do evento">
+              <li class="is-done">Ideia</li><li class="is-now">Planeamento</li><li>Percurso</li><li>Inscrições</li>
+            </ol>
+            <p class="event__meta">Data e percurso a anunciar</p>
+          </article>
+        </div>
+        <div class="events__cta">
+          <p>Queres ser dos primeiros a saber quando abrirem as inscrições?</p>
+          <a href="#join" class="btn btn--light">Avisa-me dos eventos</a>
+        </div>
       </div>
     </section>
 
