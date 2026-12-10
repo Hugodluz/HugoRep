@@ -133,7 +133,7 @@ window.KURENT_PRODUCTS = [
 /* Athletes — placeholders until real names/photos are ready.
    photo: 'assets/athlete-1.jpg' replaces the monogram card. */
 window.KURENT_ATHLETES = [
-  { name: 'Fundador', discipline: 'Streetlifting', photo: 'assets/team-founder-a.jpg' },   // falta o nome
+  { name: 'Fundador', discipline: 'Streetlifting', photo: 'assets/team-founder-a-squat.jpg' },   // falta o nome
   { name: 'Fundador', discipline: 'Streetlifting', photo: 'assets/team-founder-b.jpg' }    // falta o nome
 ];
 
