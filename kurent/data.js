@@ -38,10 +38,10 @@ window.KURENT_CONFIG = {
   youtubeId: '',
 
   socials: {
-    instagram: 'https://instagram.com/',
-    tiktok: 'https://tiktok.com/',
-    youtube: 'https://youtube.com/',
-    strava: 'https://strava.com/'
+    instagram: 'https://www.instagram.com/kurent.238/',
+    tiktok: '',                 // falta o link: enquanto estiver vazio, o TikTok não aparece no site
+    youtube: 'https://www.youtube.com/@kurent238-1',
+    strava: 'https://www.strava.com/clubs/1913632'
   },
 
   // Optional: POST waitlist submissions to a real endpoint (Formspree, Zapier,

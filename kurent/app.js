@@ -614,6 +614,7 @@
     $$('[data-social]').forEach((a) => {
       const url = CFG.socials[a.dataset.social];
       if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+      else { const li = a.closest('li'); (li || a).hidden = true; }
     });
   }
 
