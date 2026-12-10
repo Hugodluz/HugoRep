@@ -1217,3 +1217,4 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 .sl-shop .product-card__text { padding: 0; }
 .sl-shop .product-card__name { font-size: 18px; }
 .sl-shop .product-card__text::after { content: 'Fazer pré-encomenda →'; margin-top: 8px; justify-self: start; padding: 8px 14px; border-radius: 999px; background: var(--ink-k); color: #fff; font-size: 13px; font-weight: 700; }
+.team-page .team__founders img { object-position: 45% 72%; }
