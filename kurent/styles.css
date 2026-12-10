@@ -1112,3 +1112,23 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
 @media (min-width: 600px) { .team__grid { gap: 16px; } }
 .team__grid .tile { aspect-ratio: 2 / 3; }
 .team__grid .tile__media img { object-position: 50% 25%; }
+
+
+/* KRT team: hidden entry points */
+.vertente__more { align-self: end; justify-self: start; font-weight: 700; font-size: 13px; color: inherit; text-decoration: none; border-bottom: 1.5px solid currentColor; padding-bottom: 1px; position: relative; z-index: 3; }
+.vertente__more:hover { opacity: .7; }
+.footer__mono-link { display: inline-block; transition: transform .4s var(--ease); }
+.footer__mono-link:hover { transform: rotate(-6deg) scale(1.05); }
+
+/* team.html */
+.team-page { background: #0D0D0D; color: var(--mag); min-height: 100vh; }
+.team-page .tbar { display: flex; align-items: center; justify-content: space-between; padding: 18px clamp(16px, 4vw, 48px); }
+.team-page .tbar a { color: var(--mag); text-decoration: none; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+.team-page .tbar img { height: 34px; width: auto; display: block; }
+.team-page .block { background: transparent !important; padding-top: clamp(24px, 5vw, 64px); }
+.team-page .block__label--mark img { height: clamp(44px, 7vw, 84px) !important; width: auto; }
+.team-page .block__title--sub { color: #BDBFBD !important; }
+.team-page .team__lead { color: #BDBFBD; }
+.team-page .team__founders { border-radius: 6px; }
+.team-page .tfoot { padding: 32px clamp(16px, 4vw, 48px) 48px; font-size: 13px; color: #8C8A84; }
+.team-page .tfoot a { color: var(--mag); }

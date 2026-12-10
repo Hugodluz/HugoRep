@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>KRT team</title>
+  <meta name="theme-color" content="#0D0D0D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/favicon-64.png">
+  <link rel="stylesheet" href="styles.css?v=35">
+</head>
+<body class="team-page">
+  <header class="tbar">
+    <a href="index.html#linhas" aria-label="Voltar à Kurent"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Voltar</a>
+    <a href="index.html" aria-label="Kurent, início"><img src="assets/kurent-lockup-white.png" alt="Kurent" width="884" height="288"></a>
+  </header>
+  <main>
+    <!-- ============ KRT TEAM ============ -->
+    <section class="block" id="athletes" aria-labelledby="athletes-title">
+      <div class="container">
+        <header class="block__head">
+          <p class="block__label block__label--mark"><img src="assets/krt-team-wordmark-white.png" alt="KRT team" width="1086" height="145"></p>
+          <h2 class="block__title block__title--sub" id="athletes-title">Fundadores e atletas</h2>
+        </header>
+        <div class="team">
+          <figure class="team__founders">
+            <img src="assets/team-founders.jpg" alt="Os dois fundadores da Kurent no ginásio, um de pé com um disco e outro sentado numa caixa" width="870" height="880">
+            <figcaption><span class="team__tag">Fundadores</span></figcaption>
+          </figure>
+          <div class="team__side">
+            <p class="team__lead">A KRT team começa connosco. Os primeiros atletas são os fundadores da Kurent: treinamos todos os dias com o que vendemos, e cada peça passa pela barra antes de chegar até ti.</p>
+            <div class="team__grid" id="athletesGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <p class="tfoot">Everything done in the dark will come to light. · <a href="index.html">Kurent</a></p>
+  <script src="data.js?v=23"></script>
+  <script>
+  (function () {
+    var A = window.KURENT_ATHLETES || [];
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    document.getElementById('athletesGrid').innerHTML = A.map(function (a, i) {
+      return '<article class="tile tile--athlete"><div class="tile__media">' +
+        (a.photo ? '<img src="' + esc(a.photo) + '" alt="' + esc(a.name) + ' da Kurent">' : '<span class="tile__mono" aria-hidden="true">' + String(i + 1).padStart(2, '0') + '</span>') +
+        '</div><span class="tile__text"><span class="tile__title">' + esc(a.name) + '</span><span class="tile__sub">' + esc(a.discipline) + '</span></span></article>';
+    }).join('');
+  })();
+  </script>
+</body>
+</html>

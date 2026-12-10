@@ -620,6 +620,7 @@
 
   /* ---------------- Athletes ---------------- */
   function renderAthletes() {
+    if (!$('#athletesGrid')) return;
     $('#athletesGrid').innerHTML = ATHLETES.map((a, i) => `
       <article class="tile tile--athlete reveal">
         <div class="tile__media">
@@ -646,7 +647,7 @@
 
     // active section highlight + dark-section header theme
     const links = $$('a', nav);
-    const sections = ['movement', 'sportlife', 'media', 'eventos', 'athletes', 'join'].map((id) => document.getElementById(id));
+    const sections = ['movement', 'sportlife', 'media', 'eventos', 'linhas', 'join'].map((id) => document.getElementById(id));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (en.isIntersecting) {

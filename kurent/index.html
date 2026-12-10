@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=34">
+  <link rel="stylesheet" href="styles.css?v=35">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -28,7 +28,6 @@
         <a href="#sportlife">Sport Life</a>
         <a href="media.html">Media</a>
         <a href="#eventos">Eventos</a>
-        <a href="#athletes">Atletas</a>
         <a href="#join" class="nav__join">Lista de espera</a>
       </nav>
 
@@ -64,7 +63,7 @@
         <nav class="hero-links" aria-label="As três linhas da Kurent">
           <a class="hero-link hero-link--street" href="#movement">Streetlifting</a>
           <a class="hero-link hero-link--sport" href="#sportlife">Sport Life</a>
-          <a class="hero-link hero-link--team" href="#athletes">KRT team</a>
+          <a class="hero-link hero-link--team" href="#linhas">KRT team</a>
         </nav>
       </div>
     </section>
@@ -274,31 +273,11 @@
             <img src="assets/krt-team-wordmark-black.png" alt="" width="1086" height="145" class="vertente__mark vertente__mark--team">
             <h3>KRT team</h3>
             <p>Os atletas. A Kurent apoia quem treina a sério, desde a primeira sessão.</p>
-            <span class="vertente__state">A seguir</span>
+            <a class="vertente__more" href="team.html">Conhece a equipa <span aria-hidden="true">&rarr;</span></a>
           </li>
         </ol>
           <p class="chain__quote">Everything done in the dark will come to light.</p>
           <p class="chain__hint">Passa por cima de um elo, ou toca nele, e vê a corrente mexer.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ ATLETAS ============ -->
-    <section class="block" id="athletes" aria-labelledby="athletes-title">
-      <div class="container">
-        <header class="block__head">
-          <p class="block__label block__label--mark"><img src="assets/krt-team-wordmark-black.png" alt="KRT team" width="1086" height="145"></p>
-          <h2 class="block__title block__title--sub" id="athletes-title">Fundadores e atletas</h2>
-        </header>
-        <div class="team">
-          <figure class="team__founders">
-            <img src="assets/team-founders.jpg" alt="Os dois fundadores da Kurent no ginásio, um de pé com um disco e outro sentado numa caixa" width="870" height="880" loading="lazy">
-            <figcaption><span class="team__tag">Fundadores</span></figcaption>
-          </figure>
-          <div class="team__side">
-            <p class="team__lead">A KRT team começa connosco. Os primeiros atletas são os fundadores da Kurent: treinamos todos os dias com o que vendemos, e cada peça passa pela barra antes de chegar até ti.</p>
-            <div class="team__grid" id="athletesGrid"></div>
-          </div>
         </div>
       </div>
     </section>
@@ -346,7 +325,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__lockup">
-        <img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="footer__mono">
+        <a class="footer__mono-link" href="team.html" aria-label="KRT team" title="KRT team"><img src="assets/krt-monogram-black.png" alt="" width="163" height="282" class="footer__mono"></a>
         <p class="footer__word">KURENT</p>
       </div>
       <ul class="footer__socials">
@@ -393,7 +372,6 @@
       <a href="#sportlife" data-menu-link>Sport Life</a>
       <a href="media.html">Media</a>
       <a href="#eventos" data-menu-link>Eventos</a>
-      <a href="#athletes" data-menu-link>Atletas</a>
       <a href="#join" data-menu-link>Lista de espera</a>
     </nav>
     <div class="side-menu__foot">
@@ -473,7 +451,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=23"></script>
-  <script src="app.js?v=21"></script>
+  <script src="app.js?v=22"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>
