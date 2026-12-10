@@ -623,7 +623,7 @@
     $('#athletesGrid').innerHTML = ATHLETES.map((a, i) => `
       <article class="tile tile--athlete reveal">
         <div class="tile__media">
-          ${a.photo ? `<img src="${a.photo}" alt="${a.name}" loading="lazy">` : `<span class="tile__mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`}
+          ${a.photo ? `<img src="${a.photo}" alt="${a.name} da Kurent" loading="lazy">` : `<span class="tile__mono" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`}
         </div>
         <span class="tile__text">
           <span class="tile__title">${a.name}</span>

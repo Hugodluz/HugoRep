@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=33">
+  <link rel="stylesheet" href="styles.css?v=34">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -288,9 +288,18 @@
       <div class="container">
         <header class="block__head">
           <p class="block__label block__label--mark"><img src="assets/krt-team-wordmark-black.png" alt="KRT team" width="1086" height="145"></p>
-          <h2 class="block__title block__title--sub" id="athletes-title">Atletas</h2>
+          <h2 class="block__title block__title--sub" id="athletes-title">Fundadores e atletas</h2>
         </header>
-        <div class="tile-grid" id="athletesGrid"></div>
+        <div class="team">
+          <figure class="team__founders">
+            <img src="assets/team-founders.jpg" alt="Os dois fundadores da Kurent no ginásio, um de pé com um disco e outro sentado numa caixa" width="870" height="880" loading="lazy">
+            <figcaption><span class="team__tag">Fundadores</span></figcaption>
+          </figure>
+          <div class="team__side">
+            <p class="team__lead">A KRT team começa connosco. Os primeiros atletas são os fundadores da Kurent: treinamos todos os dias com o que vendemos, e cada peça passa pela barra antes de chegar até ti.</p>
+            <div class="team__grid" id="athletesGrid"></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -463,8 +472,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=21"></script>
-  <script src="app.js?v=20"></script>
+  <script src="data.js?v=22"></script>
+  <script src="app.js?v=21"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>
