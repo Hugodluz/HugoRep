@@ -579,9 +579,8 @@
   }
 
   /* ---------------- Sport Life: movement selector ---------------- */
-  function wireSportLife() {
-    const root = $('[data-sl]');
-    if (!root) return;
+  function wireSportLife() { $$('[data-sl]').forEach(wireStage); }
+  function wireStage(root) {
     const tabs = $$('.sl-act', root), panels = $$('.sl-panel', root), hot = $('.sl-hotspot', root), view = $('.sl-view', root);
     const tee = byId('sl-sport-life-tee');
     const priceEl = $('[data-sl-price]', root);
@@ -590,6 +589,7 @@
     let cur = -1, timer = null, auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, inView = false;
 
     function placeHot() {
+      if (!hot) return;
       const pnl = panels[cur];
       const img = pnl && $('img', pnl);
       if (!img || !pnl.dataset.hx || !img.naturalWidth) { hot.hidden = true; return; }
@@ -608,7 +608,12 @@
       if (i === cur) return;
       cur = i;
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.classList.toggle('is-on', k === i); });
-      panels.forEach((pn, k) => pn.classList.toggle('is-on', k === i));
+      panels.forEach((pn, k) => {
+        pn.classList.toggle('is-on', k === i);
+        const v = $('video', pn);
+        if (!v) return;
+        if (k === i && inView) { v.muted = true; v.preload = 'auto'; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause();
+      });
       root.style.setProperty('--sl-c', getComputedStyle(tabs[i]).getPropertyValue('--c'));
       const img = $('img', panels[i]);
       if (img && !img.complete) img.addEventListener('load', placeHot, { once: true });
@@ -628,12 +633,17 @@
         if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (k - 1 + tabs.length) % tabs.length; tabs[n].focus(); show(n, true); }
       });
     });
-    hot.addEventListener('click', () => { if (tee) openProduct(tee.id); });
+    if (hot) hot.addEventListener('click', () => { if (tee) openProduct(tee.id); });
     view.addEventListener('mouseenter', () => { clearTimeout(timer); root.classList.remove('is-auto'); });
     view.addEventListener('mouseleave', schedule);
     window.addEventListener('resize', placeHot);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver((en) => { inView = en[0].isIntersecting; schedule(); }, { threshold: 0.35 }).observe(root);
+      new IntersectionObserver((en) => {
+        inView = en[0].isIntersecting;
+        const v = panels[cur] && $('video', panels[cur]);
+        if (v) { if (inView) { v.muted = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); } else v.pause(); }
+        schedule();
+      }, { threshold: 0.35 }).observe(root);
     }
     show(0);
   }

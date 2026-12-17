@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/favicon-64.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
   <a class="skip-link" href="#main">Saltar para o conteúdo</a>
@@ -71,12 +71,52 @@
     <!-- ============ DROP 01 ============ -->
     <section class="block block--street" id="movement" aria-labelledby="movement-title">
       <div class="container">
-        <header class="block__head">
-          <p class="block__label elo elo--light">Streetlifting · Drop 01</p>
+        <header class="block__head sl-head">
+          <p class="block__label block__label--mark"><img src="assets/krt-monogram-white.png" alt="Streetlifting" width="163" height="282" class="st-mark"></p>
           <h2 class="block__title" id="movement-title">Dirty hands, clean form.</h2>
-          <p class="block__intro">A linha construída para os atletas. Força, resistência e superação: a parte onde o esforço e a mentalidade importam. É a parte escura, antes de encontrar a luz.</p>
+          <p class="block__intro">Construída para os atletas. Força, resistência e superação. Escolhe o teu exercício.</p>
         </header>
-        <div class="tile-grid products" data-pillar="movement" data-tone="white"></div>
+
+        <div class="sl-stage st-stage" data-sl style="--sl-c:#1B1D1C">
+          <div class="sl-acts" role="tablist" aria-label="Exercícios Streetlifting">
+            <button class="sl-act" role="tab" data-i="0" style="--c:#EDEBE6"><span class="sl-act__n">01</span><span class="sl-act__name">Elevações com carga</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="1" style="--c:#EDEBE6"><span class="sl-act__n">02</span><span class="sl-act__name">Muscle-up</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="2" style="--c:#EDEBE6"><span class="sl-act__n">03</span><span class="sl-act__name">Press</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="3" style="--c:#EDEBE6"><span class="sl-act__n">04</span><span class="sl-act__name">Fundos com carga</span><span class="sl-act__bar"><i></i></span></button>
+            <button class="sl-act" role="tab" data-i="4" style="--c:#EDEBE6"><span class="sl-act__n">05</span><span class="sl-act__name">Mentalidade</span><span class="sl-act__bar"><i></i></span></button>
+          </div>
+
+          <div class="sl-view" aria-live="polite">
+            <figure class="sl-panel" data-panel="0">
+              <video class="st-video" src="assets/training-weighted-pullup.mp4" poster="assets/training-weighted-pullup-poster.jpg" muted loop playsinline preload="metadata" aria-label="Elevações com carga"></video>
+              <figcaption><b>Elevações com carga</b><span>Discos no cinto, queixo acima da barra.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="1">
+              <video class="st-video" src="assets/training-pullups-wide.mp4" poster="assets/training-pullups-wide-poster.jpg" muted loop playsinline preload="none" aria-label="Muscle-ups na barra"></video>
+              <figcaption><b>Muscle-up</b><span>Puxar, passar a barra, subir.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="2">
+              <video class="st-video" src="assets/training-press.mp4" poster="assets/training-press-poster.jpg" muted loop playsinline preload="none" aria-label="Press acima da cabeça"></video>
+              <figcaption><b>Press</b><span>A barra acima da cabeça, o corpo firme.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="3">
+              <img src="assets/training-dip-belt.jpg" alt="Atleta a preparar o cinto de lastro com um disco" width="787" height="1400" loading="lazy">
+              <figcaption><b>Fundos com carga</b><span>Corrente posta, cabeça baixa.</span></figcaption>
+            </figure>
+            <figure class="sl-panel" data-panel="4">
+              <img src="assets/training-chalk-hands.jpg" alt="Mãos com magnésio pousadas num disco" width="787" height="1400" loading="lazy">
+              <figcaption><b>Mentalidade</b><span>A parte escura, antes de encontrar a luz.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="sl-shop st-shop">
+          <div class="sl-shop__text">
+            <p class="sl-shop__k">Drop 01 · Streetlifting</p>
+            <p class="sl-shop__t">As peças da linha.</p>
+          </div>
+          <div class="tile-grid products st-products" data-pillar="movement" data-tone="white"></div>
+        </div>
       </div>
     </section>
 
@@ -485,7 +525,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="data.js?v=25"></script>
-  <script src="app.js?v=23"></script>
+  <script src="app.js?v=24"></script>
   <script src="chain.js?v=3"></script>
 </body>
 </html>
