@@ -1255,3 +1255,5 @@ h1, h2, h3, h4 { font-family: var(--f-sans); }
   .st-shop .sl-shop__text { display: flex; align-items: baseline; gap: 16px; }
 }
 .st-stage .sl-panel[data-panel="3"] img { object-position: 50% 18%; }
+
+.sl-panel video { width: 100%; height: 100%; object-fit: cover; display: block; }
